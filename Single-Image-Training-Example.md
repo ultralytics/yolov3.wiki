@@ -14,7 +14,8 @@ Training on a single image is of course a scenario of significant overfitting, b
 <img width="424" alt="screenshot 2019-02-18 at 14 35 06" src="https://user-images.githubusercontent.com/26833433/52954404-6c7ac780-338a-11e9-9f4d-5652ad9405a0.png">
 
 3. Tune training parameters. For this example I've set `augment=False` to disable image augmentation during training:
-https://github.com/ultralytics/yolov3/blob/6deda823840d13b9dfc7b04c38dd75be5b2e4ac6/train.py#L40 I've also swapped out SGD for an Adam optimizer, and I've eliminated the LR scheduler, so LR is fixed at 0.001 all epochs. Tune as appropriate for your situation.
+https://github.com/ultralytics/yolov3/blob/6deda823840d13b9dfc7b04c38dd75be5b2e4ac6/train.py#L40 
+I've also swapped out SGD for an Adam optimizer, and I've eliminated the LR scheduler, so LR is fixed at 0.001 all epochs. Tune as appropriate for your situation.
 
 4. Start training. Run `python3 train.py --epochs 100`
 
