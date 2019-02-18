@@ -21,7 +21,7 @@ I've also swapped out SGD for an Adam optimizer, and I've eliminated the LR sche
 
 ## Visualize Results
 
-Visualize your training results using `utils/plot_results()`. Here I've tested both SGD and Adam optimizers in the same scenario. You can use `utils/plot_results()` to overlay different `results.txt` files to compare hyperparameter tuning effects.
+Visualize your training results using `plot_results()` from `utils.py`. Here I've tested both SGD and Adam optimizers in the same scenario. You can overlay different `results.txt` files to compare hyperparameter tuning effects.
 
 ![figure_1](https://user-images.githubusercontent.com/26833433/52955247-7c93a680-338c-11e9-951b-9477abab01d6.png)
 
