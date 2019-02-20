@@ -2,7 +2,7 @@ Training on a single image is of course a scenario of significant overfitting, b
 
 ## Before You Start
 
-1. Update software (i.e. Python 3.7, Pytorch>=1.0, etc.)
+1. Update software (Python >=1.0 3.7, Pytorch >= 1.0, etc.)
 2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
 3. Download COCO dataset: `bash yolov3/data/get_coco_dataset.sh`
 
