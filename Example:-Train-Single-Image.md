@@ -1,4 +1,4 @@
-Training on a single image is of course a scenario of significant overfitting, but it is a useful sanity check to ensure your training pipeline works end-to-end, so I've put together an example of how to do this using this repo.
+This guide explains how to train YOLOv3 on a single image. Such training will produce significant overfitting, but it is a useful sanity check to ensure your training pipeline works end-to-end before committing to training on your full dataset.
 
 ## Before You Start
 
