@@ -8,7 +8,7 @@ Training on a single image is of course a scenario of significant overfitting, b
 
 ## Train On a Single Image
 
-1. Select an image from `/coco/5k.txt`. In this example I select `COCO_val2014_000000581886.jpg` and create a new text file called `/coco/single_image.txt` with this as the only line. <img width="770" alt="screenshot 2019-02-18 at 14 31 34" src="https://user-images.githubusercontent.com/26833433/52954224-ed858f00-3389-11e9-942a-88d3199130e0.png">
+1. Select an image from `/coco/5k.txt` to train on. In this example I select `COCO_val2014_000000581886.jpg`, and create a new text file called `/coco/single_image.txt` with this as the only line. <img width="770" alt="screenshot 2019-02-18 at 14 31 34" src="https://user-images.githubusercontent.com/26833433/52954224-ed858f00-3389-11e9-942a-88d3199130e0.png">
 
 2. Change lines 2 and 3 of `cfg/coco.data` to point to our new text file for training and validation: 
 <img width="424" alt="screenshot 2019-02-18 at 14 35 06" src="https://user-images.githubusercontent.com/26833433/52954404-6c7ac780-338a-11e9-9f4d-5652ad9405a0.png">
