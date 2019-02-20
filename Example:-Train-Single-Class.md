@@ -24,7 +24,7 @@ Each object must be in `[class x_center y_center width height]` format. Coordina
 **3. Create new `*.names file`** listing all of the names for the classes in our dataset.
 <img width="519" alt="screenshot 2019-02-20 at 16 50 30" src="https://user-images.githubusercontent.com/26833433/53104447-a9cc8a00-352f-11e9-9c2b-d5b2cc494f96.png">
 
-**4. Update `cfg/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count using `classes=1`, and lastly update line 4 to point to our new name file.
+**4. Update `cfg/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count using `classes=1`, and lastly update line 4 to point to our new `*.names` file.
 
 <img width="486" alt="screenshot 2019-02-20 at 16 51 37" src="https://user-images.githubusercontent.com/26833433/53104543-d385b100-352f-11e9-81dd-ae927ccaa9c6.png">
 
