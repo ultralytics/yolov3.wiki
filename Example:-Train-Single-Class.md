@@ -15,7 +15,7 @@ Each image's label file must be locatable by simply replacing `/images/*.jpg` wi
 ../coco/images/val2014/COCO_val2014_000000013992.jpg
 ../coco/labels/val2014/COCO_val2014_000000013992.txt
 ```
-Labels must be in `[class x_center y_center width height]` format. Coordinates must be in **normalized xywh** format (from 0 - 1). Classes are zero-indexed. **Since we have only 1 class, all of our labels use class 0.** An example label file:
+Labels must be in `[class x_center y_center width height]` format. Coordinates must be in **normalized xywh** format (from 0 - 1). Classes are zero-indexed. **Since we have only 1 class, all of our labels use class 0.** An example label file with 4 people:
 <img width="474" alt="screenshot 2019-02-20 at 17 05 23" src="https://user-images.githubusercontent.com/26833433/53105599-ba7dff80-3531-11e9-8860-10a48872b043.png">
 
 **2. Create train and test `*.txt` files.** In this example we select 5 images in total from the COCO_val2014 folder _which contain only persons_. We will use this small dataset for both training and testing. I create a new text file `/coco/example_single_class.txt` and place the **absolute paths** to each image in our dataset in it.
