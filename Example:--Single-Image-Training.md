@@ -13,15 +13,15 @@ Training on a single image is of course a scenario of significant overfitting, b
 **2. Update `cfg/coco.data`** lines 2 and 3 to point to our new text file for training and validation:
 <img width="424" alt="screenshot 2019-02-18 at 14 35 06" src="https://user-images.githubusercontent.com/26833433/52954404-6c7ac780-338a-11e9-9f4d-5652ad9405a0.png">
 
-**3. Tune hyperparameters.** For this example I've set `augment=False` in [train.py L40](https://github.com/ultralytics/yolov3/blob/6deda823840d13b9dfc7b04c38dd75be5b2e4ac6/train.py#L40. ) to disable image augmentation during training. I've also swapped out SGD for an Adam optimizer. Tune as appropriate for your situation.
+**3. Tune hyperparameters.** For this example I've set `augment=False` in [train.py L40](https://github.com/ultralytics/yolov3/blob/6deda823840d13b9dfc7b04c38dd75be5b2e4ac6/train.py#L40. ) to disable image augmentation during training. Tune as appropriate for your situation.
 
 **4. Train.** Run `python3 train.py --epochs 100`
 
 ## Visualize Results
 
-Visualize your training results using `plot_results()` from `utils.py`. Here I've tested both SGD and Adam optimizers in the same scenario. You can overlay different `results.txt` files to compare hyperparameter tuning effects.
+Visualize your training results using `plot_results()` from `utils.py`. Here I've tested both SGD and SGD with no image augmentation. You can overlay different `results.txt` files in this manner to compare hyperparameter tuning effects.
 
-![figure_1](https://user-images.githubusercontent.com/26833433/52955247-7c93a680-338c-11e9-951b-9477abab01d6.png)
+![figure_1](https://user-images.githubusercontent.com/26833433/53095263-abd91d80-351c-11e9-99d2-bfec42f1112a.png)
 
 Evaluate your trained model: Copy `COCO_val2014_000000581886.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/latest.pt`
 
