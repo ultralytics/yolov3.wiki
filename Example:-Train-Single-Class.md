@@ -28,9 +28,11 @@ Labels must be in `[class x_center y_center width height]` format. Coordinates m
 
 <img width="486" alt="screenshot 2019-02-20 at 16 51 37" src="https://user-images.githubusercontent.com/26833433/53104543-d385b100-352f-11e9-81dd-ae927ccaa9c6.png">
 
-**5. (OPTIONAL) Tune hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc. Tune as appropriate for your particular dataset.
+**5. (RECOMMENDED) update `*.cfg`** file. 
 
-**6. Train.** Run `python3 train.py --epochs 100`
+**6. (OPTIONAL) Tune hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc. Tune as appropriate for your particular dataset.
+
+**7. Train.** Run `python3 train.py --epochs 100`
 
 ## Visualize Results
 
