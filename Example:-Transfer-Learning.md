@@ -8,7 +8,7 @@ This guide explains how to train your data with YOLOv3 **using Transfer Learning
 
 ## Transfer Learning
 
-1. **Download the official YOLOv3 weights** `yolov3.pt` (converted to PyTorch) from our Google Drive folder, and place them in `yolov3/weights/`
+1. **Download the official YOLOv3 weights** `yolov3.pt` (converted to PyTorch) from our [Google Drive folder](https://drive.google.com/drive/folders/1uxgUBemJVw9wZsdpboYbzUN4bcRhsuAI), and place them in `yolov3/weights/`
 
 2. **Copy and rename** `weights/yolov3.pt` to `weights/latest.pt`, where train.py will automatically look for them when the `--resume` flag is present.
 
@@ -17,8 +17,3 @@ This guide explains how to train your data with YOLOv3 **using Transfer Learning
 
 3. **Train.** Run `python3 train.py --resume`. You should observe in the Model Summary that only the 3 YOLO layers have their gradients activated now:
 <img width="898" alt="screenshot 2019-02-22 at 15 49 11" src="https://user-images.githubusercontent.com/26833433/53249897-82a1c400-36b9-11e9-80d2-0a2ae8100772.png">
-
-
-
-
-
