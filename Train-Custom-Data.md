@@ -36,7 +36,7 @@ Labels must be in `[class x_center y_center width height]` format. Coordinates m
 
 ## Visualize Results
 
-Visualize your training results using `plot_results()` from `utils.py`. If you don't see acceptable performance, try hyperparameter tuning and re-training. Multiple results.txt files can be overlaid directly to compare performance.
+Visualize your training results using ``from utils import utils; utils.plot_results()`. If you don't see acceptable performance, try hyperparameter tuning and re-training. Multiple results.txt files can be overlaid directly to compare performance.
 ![figure_1](https://user-images.githubusercontent.com/26833433/53104185-332f8c80-352f-11e9-8188-ab220c956b81.png)
 
 Evaluate your trained model: copy `COCO_val2014_000000001464.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/latest.pt`
