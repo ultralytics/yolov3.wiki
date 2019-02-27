@@ -1,4 +1,4 @@
-This guide explains how to train your custom **single-class** dataset with YOLOv3.
+This guide explains how to train your custom dataset with YOLOv3.
 
 ## Before You Start
 
@@ -6,7 +6,7 @@ This guide explains how to train your custom **single-class** dataset with YOLOv
 2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
 3. Download COCO dataset: `bash yolov3/data/get_coco_dataset.sh`
 
-## Train On a Single-Class Dataset
+## Train On Custom Data
 
 **1. Convert Your Dataset to Darknet Format**. Your data should mirror the directory structure created by `data/get_coco_dataset.sh`, with images and labels in separate folders, and one label file per image.
 
@@ -15,7 +15,7 @@ Each image's label file must be locatable by simply replacing `/images/*.jpg` wi
 ../coco/images/val2014/COCO_val2014_000000013992.jpg
 ../coco/labels/val2014/COCO_val2014_000000013992.txt
 ```
-Labels must be in `[class x_center y_center width height]` format. Coordinates must be in **normalized xywh** format (from 0 - 1). Classes are zero-indexed. **Since we have only 1 class, all of our labels use class 0.** An example label file with 4 people:
+Labels must be in `[class x_center y_center width height]` format. Coordinates must be in **normalized xywh** format (from 0 - 1). Classes are zero-indexed. **Since this example has only 1 class, all of our labels use class 0.** An example label file with 4 people:
 <img width="474" alt="screenshot 2019-02-20 at 17 05 23" src="https://user-images.githubusercontent.com/26833433/53105599-ba7dff80-3531-11e9-8860-10a48872b043.png">
 
 **2. Create train and test `*.txt` files.** In this example we select 5 images in total from the COCO_val2014 folder _which contain only persons_. We will use this small dataset for both training and testing. I create a new text file `/coco/example_single_class.txt` and place the **absolute paths** to each image in our dataset in it.
