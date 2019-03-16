@@ -27,7 +27,7 @@ Labels must be in `[class x_center y_center width height]` format. Coordinates m
 **4. Update `cfg/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count using `classes=1`, and lastly update line 4 to point to our new `*.names` file.
 <img width="486" alt="screenshot 2019-02-20 at 16 51 37" src="https://user-images.githubusercontent.com/26833433/53104543-d385b100-352f-11e9-81dd-ae927ccaa9c6.png">
 
-**5. Update `*.cfg`** file. Each YOLO layer outputs 255 values: 85 values [4 box coordinates + 1 object confidence + 80 class confidences] per anchor, times 3 anchors. Since we have only 1 class, we only need `[4 + 1 + 1] * 3 = 18` outputs. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes = 80` to `classes = 1` in each YOLO layer.
+**5. Update `*.cfg`** file. Each YOLO layer outputs 255 values: 85 values [4 box coordinates + 1 object confidence + 80 class confidences] per anchor, times 3 anchors. Since we have only 1 class, we only need `[4 + 1 + 1] * 3 = 18` outputs. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=1` in each YOLO layer.
 <img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/53193125-84637d00-3610-11e9-8b21-e3da8ae2b721.png">
 
 **6. (OPTIONAL) Tune hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc. Tune as appropriate for your particular dataset.
