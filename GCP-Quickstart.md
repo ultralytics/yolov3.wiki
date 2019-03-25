@@ -5,9 +5,9 @@ Select a PyTorch >=1.0 image from the [GCP marketplace](https://cloud.google.com
 ## 2. Setup VM
 Clone repo, download COCO, install pycocotools (optional).
 ```bash
-sudo rm -rf yolov3 && git clone https://github.com/ultralytics/yolov3
+git clone https://github.com/ultralytics/yolov3
 bash yolov3/data/get_coco_dataset.sh
-sudo rm -rf cocoapi && git clone https://github.com/cocodataset/cocoapi && cd cocoapi/PythonAPI && make && cd ../.. && cp -r cocoapi/PythonAPI/pycocotools yolov3
+git clone https://github.com/cocodataset/cocoapi && cd cocoapi/PythonAPI && make && cd ../.. && cp -r cocoapi/PythonAPI/pycocotools yolov3
 ```
 
 ## 3. Start
