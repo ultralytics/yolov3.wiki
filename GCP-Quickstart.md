@@ -20,6 +20,6 @@ git clone https://github.com/cocodataset/cocoapi && cd cocoapi/PythonAPI && make
 
 ## 3. Start
 `cd yolov3` and:
-- **Train:**  python3 train.py
-- **Test:**  python3 test.py
-- **Detect:**  python3 detect.py
+- **Train:**  `python3 train.py`
+- **Test:**  `python3 test.py`
+- **Detect:**  `python3 detect.py`
