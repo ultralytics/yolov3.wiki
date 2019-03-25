@@ -8,6 +8,7 @@ Clone repo, download COCO, install pycocotools (optional).
 git clone https://github.com/ultralytics/yolov3
 bash yolov3/data/get_coco_dataset.sh
 git clone https://github.com/cocodataset/cocoapi && cd cocoapi/PythonAPI && make && cd ../.. && cp -r cocoapi/PythonAPI/pycocotools yolov3
+sudo reboot now
 ```
 
 ## 3. Start
