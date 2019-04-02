@@ -19,7 +19,7 @@ This guide explains how to train YOLOv3 on a single image. Such training will pr
 
 ## Visualize Results
 
-Visualize your training results using `plot_results()` from `utils.py`. Here I've tested both SGD and SGD with no image augmentation. You can overlay different `results.txt` files in this manner to compare hyperparameter tuning effects.
+Visualize your training results with `from utils import utils; utils.plot_results()`. Here I've tested both SGD and SGD with no image augmentation. You can overlay different `results.txt` files in this manner to compare hyperparameter tuning effects.
 
 ![figure_1](https://user-images.githubusercontent.com/26833433/53095263-abd91d80-351c-11e9-99d2-bfec42f1112a.png)
 
