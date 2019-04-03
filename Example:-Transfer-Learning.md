@@ -14,4 +14,4 @@ This guide explains how to train your data with YOLOv3 **using Transfer Learning
 <img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/53193125-84637d00-3610-11e9-8b21-e3da8ae2b721.png">
 
 3. **Train.** Run `python3 train.py --cfg cfg/yolov3-1cls.cfg --transfer`. You should observe in the Model Summary that only the 3 YOLO layers have their gradients activated now:
-<img width="898" alt="screenshot 2019-02-22 at 15 49 11" src="https://user-images.githubusercontent.com/26833433/53249897-82a1c400-36b9-11e9-80d2-0a2ae8100772.png">
+<img width="801" alt="Screenshot 2019-04-03 at 11 26 24" src="https://user-images.githubusercontent.com/26833433/55468450-abe03900-5603-11e9-9c45-fd83183c38b8.png">
