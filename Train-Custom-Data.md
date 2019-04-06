@@ -31,6 +31,7 @@ An example label file with 4 persons (all class `0`):
 <img width="355" alt="Screenshot 2019-04-06 at 14 06 34" src="https://user-images.githubusercontent.com/26833433/55669238-3b405300-5875-11e9-9b93-7363c86def6a.png">
 
 **4. Update `cfg/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count, if not 80, and lastly update line 4 to point to our new `*.names` file, if you created one.
+
 <img width="474" alt="Screenshot 2019-04-06 at 14 07 46" src="https://user-images.githubusercontent.com/26833433/55669253-6165f300-5875-11e9-934e-a85847bde38b.png">
 
 **5. Update `*.cfg`** file (optional). Each YOLO layer outputs 255 values: 85 values [4 box coordinates + 1 object confidence + 80 class confidences] per anchor, times 3 anchors. If you use fewer classes, you can reduce this to `[4 + 1 + n] * 3 = 15 + 3*n` outputs, where `n` is your class count. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.
