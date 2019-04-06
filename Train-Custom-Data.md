@@ -37,7 +37,7 @@ An example label file with 4 persons (all class `0`):
 
 **6. (OPTIONAL) Tune hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc. Tune as appropriate for your particular dataset.
 
-**7. Train.** Run `python3 train.py`
+**7. Train.** Run `python3 train.py --data data\coco_10img.data` to train using your custom data. If you created a custom `*.cfg` file as well, specify it using `--cfg cfg\my_new_file.cfg`.
 
 ## Visualize Results
 
