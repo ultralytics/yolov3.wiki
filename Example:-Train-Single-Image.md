@@ -1,4 +1,4 @@
-This guide explains how to train YOLOv3 on a single image. Such training will produce significant overfitting, but it is a useful sanity check to ensure your training pipeline works end-to-end before committing to training on your full dataset.
+This guide explains how to train on a single-image dataset with YOLOv3.
 
 ## Before You Start
 
@@ -6,22 +6,47 @@ This guide explains how to train YOLOv3 on a single image. Such training will pr
 2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
 3. Download COCO dataset: `bash yolov3/data/get_coco_dataset.sh`
 
-## Train On a Single Image
+## Train On Custom Data
 
-**1. Select an image** from `/coco/5k.txt` to train on. In this example I select `COCO_val2014_000000581886.jpg`, and create a new text file called `/coco/single_image.txt` with this as the only line. <img width="770" alt="screenshot 2019-02-18 at 14 31 34" src="https://user-images.githubusercontent.com/26833433/52954224-ed858f00-3389-11e9-942a-88d3199130e0.png">
+**1. Convert your data to Darknet format**. Your data should mirror the directory structure created by `data/get_coco_dataset.sh`, with images and labels in separate folders, and one label file per image.
 
-**2. Update `cfg/coco.data`** lines 2 and 3 to point to our new text file for training and validation:
-<img width="424" alt="screenshot 2019-02-18 at 14 35 06" src="https://user-images.githubusercontent.com/26833433/52954404-6c7ac780-338a-11e9-9f4d-5652ad9405a0.png">
+Each image's label file must be locatable by simply replacing `/images/*.jpg` with `/labels/*.txt` in its pathname. An example image and label pair would be:
+```bash
+../coco/images/val2014/COCO_val2014_000000013992.jpg  # image
+../coco/labels/val2014/COCO_val2014_000000013992.txt  # label
+```
+- One file per image (if no objects in image, no label file is required).
+- One row per object.
+- Each row is `class x_center y_center width height` format.
+- Box coordinates must be in **normalized xywh** format (from 0 - 1). 
+- Classes are zero-indexed (start from 0).
 
-**3. Tune hyperparameters.** For this example I've set `augment=False` in [train.py L40](https://github.com/ultralytics/yolov3/blob/6deda823840d13b9dfc7b04c38dd75be5b2e4ac6/train.py#L40. ) to disable image augmentation during training. Tune as appropriate for your situation.
+An example label file with 4 persons (all class `0`):  
+<img width="474" alt="screenshot 2019-02-20 at 17 05 23" src="https://user-images.githubusercontent.com/26833433/53105599-ba7dff80-3531-11e9-8860-10a48872b043.png">
 
-**4. Train.** Run `python3 train.py --epochs 100`
+**2. Create train and test `*.txt` files.** Here we create `data/coco_1img.txt`, which contains 1 image from the coco 2014 trainval dataset. We will use this small dataset for both training and testing. Each row contains a path to an image, and remember one label must also exist in a corresponding `/labels` folder for each image that has targets.  
+<img width="590" alt="Screenshot 2019-04-07 at 13 38 35" src="https://user-images.githubusercontent.com/26833433/55682967-853f3c80-593a-11e9-8f3c-66340df01966.png">
+
+**3. Create new `*.names file`** listing all of the names for the classes in our dataset. Here we use the existing `data/coco.names` file:  
+<img width="355" alt="Screenshot 2019-04-06 at 14 06 34" src="https://user-images.githubusercontent.com/26833433/55669238-3b405300-5875-11e9-9b93-7363c86def6a.png">
+
+**4. Update `data/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count, if not 80, and lastly update line 4 to point to our new `*.names` file, if you created one.  Save the modified file as `data\coco_1img.data`.
+<img width="463" alt="Screenshot 2019-04-07 at 13 38 49" src="https://user-images.githubusercontent.com/26833433/55682970-8d977780-593a-11e9-87ef-76650899e7fd.png">
+
+**5. Update `*.cfg`** file (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, you can reduce this to `[4 + 1 + n] * 3 = 15 + 3*n` outputs, where `n` is your class count. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
+<img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/53193125-84637d00-3610-11e9-8b21-e3da8ae2b721.png">
+
+**6. (OPTIONAL) Tune hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc. Tune as appropriate for your particular dataset.
+
+**7. Train.** Run `python3 train.py --data data\coco_1img.data` to train using your custom data. If you created a custom `*.cfg` file as well, specify it using `--cfg cfg\my_new_file.cfg`.
 
 ## Visualize Results
 
-Visualize your training results with `from utils import utils; utils.plot_results()`. Here I've tested both SGD and SGD with no image augmentation. You can overlay different `results.txt` files in this manner to compare hyperparameter tuning effects.
+Run `from utils import utils; utils.plot_results()` to see your training losses and performance metrics vs epoch. If you don't see acceptable performance, try hyperparameter tuning and re-training. Multiple `results.txt` files are overlaid automatically to compare performance. 
 
-![figure_1](https://user-images.githubusercontent.com/26833433/53095263-abd91d80-351c-11e9-99d2-bfec42f1112a.png)
+Here we see training results from `coco_1img.data`, `coco_10img.data` and `coco_100img.data`, 3 example files available in the `data/` folder, which train and test on the first 1, 10 and 100 images of the coco2014 trainval dataset.  
+
+![results](https://user-images.githubusercontent.com/26833433/55669383-df76c980-5876-11e9-9806-691bd507ee17.jpg)
 
 Evaluate your trained model: Copy `COCO_val2014_000000581886.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/latest.pt`
 
