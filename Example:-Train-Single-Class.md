@@ -1,4 +1,4 @@
-This guide explains how to train your custom **single-class** dataset with YOLOv3.
+This guide explains how to train your own **single-class** custom dataset with YOLOv3.
 
 ## Before You Start
 
@@ -6,38 +6,47 @@ This guide explains how to train your custom **single-class** dataset with YOLOv
 2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
 3. Download COCO dataset: `bash yolov3/data/get_coco_dataset.sh`
 
-## Train On a Single-Class Dataset
+## Train On Custom Data
 
-**1. Convert Your Dataset to Darknet Format**. Your data should mirror the directory structure created by `data/get_coco_dataset.sh`, with images and labels in separate folders, and one label file per image.
+**1. Convert your data to Darknet format**. Your data should mirror the directory structure created by `data/get_coco_dataset.sh`, with images and labels in separate folders, and one label file per image.
 
-Each image's label file must be locatable by simply replacing `/images/*.jpg` with `/labels/*.txt` in its pathname. For example the image and labels file for the first image in our sample dataset are:
+Each image's label file must be locatable by simply replacing `/images/*.jpg` with `/labels/*.txt` in its pathname. An example image and label pair would be:
+```bash
+../coco/images/val2014/COCO_val2014_000000013992.jpg  # image
+../coco/labels/val2014/COCO_val2014_000000013992.txt  # label
 ```
-../coco/images/val2014/COCO_val2014_000000013992.jpg
-../coco/labels/val2014/COCO_val2014_000000013992.txt
-```
-Labels must be in `[class x_center y_center width height]` format. Coordinates must be in **normalized xywh** format (from 0 - 1). Classes are zero-indexed. **Since we have only 1 class, all of our labels use class 0.** An example label file with 4 people:
+- One file per image (if no objects in image, no label file is required).
+- One row per object.
+- Each row is `class x_center y_center width height` format.
+- Box coordinates must be in **normalized xywh** format (from 0 - 1). 
+- Classes are zero-indexed (start from 0).
+
+An example label file with 4 persons (all class `0`):  
 <img width="474" alt="screenshot 2019-02-20 at 17 05 23" src="https://user-images.githubusercontent.com/26833433/53105599-ba7dff80-3531-11e9-8860-10a48872b043.png">
 
-**2. Create train and test `*.txt` files.** In this example we select 5 images in total from the COCO_val2014 folder _which contain only persons_. We will use this small dataset for both training and testing. I create a new text file `/coco/example_single_class.txt` and place the **absolute paths** to each image in our dataset in it.
-<img width="761" alt="screenshot 2019-02-20 at 16 38 57" src="https://user-images.githubusercontent.com/26833433/53104375-8bff2500-352f-11e9-9621-ca21079a6b9e.png">
+**2. Create train and test `*.txt` files.** Here we create `data/coco_1cls.txt`, which contains 5 images with only persons from the coco 2014 trainval dataset. We will use this small dataset for both training and testing. Each row contains a path to an image, and remember one label must also exist in a corresponding `/labels` folder for each image that has targets.  
+<img width="535" alt="Screenshot 2019-04-07 at 13 50 06" src="https://user-images.githubusercontent.com/26833433/55683093-1e228780-593c-11e9-8751-308cdc2c3cdc.png">
 
-**3. Create new `*.names file`** listing all of the names for the classes in our dataset.
+**3. Create new `*.names file`** listing all of the names for the classes in our dataset. Here we use the existing `data/coco.names` file:  
 <img width="519" alt="screenshot 2019-02-20 at 16 50 30" src="https://user-images.githubusercontent.com/26833433/53104447-a9cc8a00-352f-11e9-9c2b-d5b2cc494f96.png">
 
-**4. Update `cfg/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count using `classes=1`, and lastly update line 4 to point to our new `*.names` file.
-<img width="486" alt="screenshot 2019-02-20 at 16 51 37" src="https://user-images.githubusercontent.com/26833433/53104543-d385b100-352f-11e9-81dd-ae927ccaa9c6.png">
+**4. Update `data/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count, if not 80, and lastly update line 4 to point to our new `*.names` file, if you created one.  Save the modified file as `data\coco_1cls.data`.  
+<img width="444" alt="Screenshot 2019-04-07 at 13 48 48" src="https://user-images.githubusercontent.com/26833433/55683084-f9c6ab00-593b-11e9-877d-9003afa44aa1.png">
 
-**5. Update `*.cfg`** file. Each YOLO layer outputs 255 values: 85 values [4 box coordinates + 1 object confidence + 80 class confidences] per anchor, times 3 anchors. Since we have only 1 class, we only need `[4 + 1 + 1] * 3 = 18` outputs. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=1` in each YOLO layer.
+**5. Update `*.cfg`** file (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, you can reduce this to `[4 + 1 + n] * 3 = 15 + 3*n` outputs, where `n` is your class count. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
 <img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/53193125-84637d00-3610-11e9-8b21-e3da8ae2b721.png">
 
 **6. (OPTIONAL) Tune hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc. Tune as appropriate for your particular dataset.
 
-**7. Train.** Run `python3 train.py`
+**7. Train.** Run `python3 train.py --data data\coco_10cls.data` to train using your custom data. If you created a custom `*.cfg` file as well, specify it using `--cfg cfg\my_new_file.cfg`.
 
 ## Visualize Results
 
-Visualize your training results with `from utils import utils; utils.plot_results()`. If you don't see acceptable performance, try hyperparameter tuning and re-training. Multiple results.txt files can be overlaid directly to compare performance.
-![figure_1](https://user-images.githubusercontent.com/26833433/53104185-332f8c80-352f-11e9-8188-ab220c956b81.png)
+Run `from utils import utils; utils.plot_results()` to see your training losses and performance metrics vs epoch. If you don't see acceptable performance, try hyperparameter tuning and re-training. Multiple `results.txt` files are overlaid automatically to compare performance. 
+
+Here we see training results from `coco_1cls.data`, and the same also using a single-class `yolov3-1cls.cfg` file, both of with are available in the `data/` and `cfg/` folders.
+
+![results](https://user-images.githubusercontent.com/26833433/55683173-216a4300-593d-11e9-8d61-232ecefadc3b.jpg)
 
 Evaluate your trained model: copy `COCO_val2014_000000001464.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/latest.pt`
 ![coco_val2014_000000001464](https://user-images.githubusercontent.com/26833433/53104219-42aed580-352f-11e9-9be5-60f84ab05dc1.jpg)
