@@ -15,10 +15,11 @@ Each image's label file must be locatable by simply replacing `/images/*.jpg` wi
 ../coco/images/val2014/COCO_val2014_000000013992.jpg  # image
 ../coco/labels/val2014/COCO_val2014_000000013992.txt  # label
 ```
-1. One row per object in image (if no objects in image, no label file is required).
-2. Labels must be in `class x_center y_center width height` format. 
-3. Box coordinates must be in **normalized xywh** format (from 0 - 1). 
-4. Classes are zero-indexed. 
+- One file per image (if no objects in image, no label file is required).
+- One row per object.
+- Each row is `class x_center y_center width height` format.
+- Box coordinates must be in **normalized xywh** format (from 0 - 1). 
+- Classes are zero-indexed (start from 0).
 
 An example label file with 4 persons (all class `0`):  
 <img width="474" alt="screenshot 2019-02-20 at 17 05 23" src="https://user-images.githubusercontent.com/26833433/53105599-ba7dff80-3531-11e9-8860-10a48872b043.png">
