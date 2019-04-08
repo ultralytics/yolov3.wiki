@@ -1,4 +1,4 @@
-This guide explains how to train on a single-image dataset with YOLOv3.
+This guide explains how to train on a **single-image** dataset with YOLOv3.
 
 ## Before You Start
 
