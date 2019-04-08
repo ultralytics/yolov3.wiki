@@ -1,4 +1,4 @@
-This guide explains how to train your own custom dataset with YOLOv3.
+This guide explains how to train your own **custom dataset** with YOLOv3.
 
 ## Before You Start
 
