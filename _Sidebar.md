@@ -1,1 +1,1 @@
-<img src="https://storage.googleapis.com/ultralytics/logo/logoname1000.png" width="150">
+<img src="https://storage.googleapis.com/ultralytics/logo/vertical1024.png" width="200">
