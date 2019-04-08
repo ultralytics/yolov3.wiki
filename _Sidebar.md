@@ -1,5 +1,5 @@
 <a href="https://www.ultralytics.com" target="_blank">
-<img href="https://www.ultralytics.com" src="https://storage.googleapis.com/ultralytics/logo/vertical1024.png" width="200">
+<img src="https://storage.googleapis.com/ultralytics/logo/vertical1024.png" width="200"></a>
 <br>
 <br>
 <a href="https://itunes.apple.com/app/id1452689527" target="_blank">
