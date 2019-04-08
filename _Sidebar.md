@@ -2,7 +2,7 @@
 <html>
 <body>
 
-<a href="https://www.w3schools.com" target="_blank">
+<a href="https://www.ultralytics.com" target="_blank">
 <img src="https://storage.googleapis.com/ultralytics/logo/vertical1024.png" width="200">
 </a>
 
