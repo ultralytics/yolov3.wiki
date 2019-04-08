@@ -30,7 +30,7 @@ An example label file with 4 persons (all class `0`):
 **3. Create new `*.names file`** listing all of the names for the classes in our dataset. Here we use the existing `data/coco.names` file:  
 <img width="519" alt="screenshot 2019-02-20 at 16 50 30" src="https://user-images.githubusercontent.com/26833433/53104447-a9cc8a00-352f-11e9-9c2b-d5b2cc494f96.png">
 
-**4. Update `data/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count, if not 80, and lastly update line 4 to point to our new `*.names` file, if you created one.  Save the modified file as `data\coco_1cls.data`.  
+**4. Update `data/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count, if not 80, and lastly update line 4 to point to our new `*.names` file, if you created one.  Save the modified file as `data/coco_1cls.data`.  
 <img width="444" alt="Screenshot 2019-04-07 at 13 48 48" src="https://user-images.githubusercontent.com/26833433/55683084-f9c6ab00-593b-11e9-877d-9003afa44aa1.png">
 
 **5. Update `*.cfg`** file (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, you can reduce this to `[4 + 1 + n] * 3 = 15 + 3*n` outputs, where `n` is your class count. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
@@ -38,7 +38,7 @@ An example label file with 4 persons (all class `0`):
 
 **6. (OPTIONAL) Tune hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc. Tune as appropriate for your particular dataset.
 
-**7. Train.** Run `python3 train.py --data data\coco_10cls.data` to train using your custom data. If you created a custom `*.cfg` file as well, specify it using `--cfg cfg\my_new_file.cfg`.
+**7. Train.** Run `python3 train.py --data data/coco_10cls.data` to train using your custom data. If you created a custom `*.cfg` file as well, specify it using `--cfg cfg/my_new_file.cfg`.
 
 ## Visualize Results
 
