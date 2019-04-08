@@ -1,5 +1,3 @@
-<img src="https://storage.googleapis.com/ultralytics/logo/logoname1000.png" width="150">
-
 ## Example Tutorials
 
 * [Transfer Learning](https://github.com/ultralytics/yolov3/wiki/Example:-Transfer-Learning)
