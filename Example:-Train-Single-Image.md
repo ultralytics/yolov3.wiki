@@ -51,3 +51,16 @@ Here we see training results from `coco_1img.data`, `coco_10img.data` and `coco_
 Evaluate your trained model: Copy `COCO_val2014_000000581886.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/latest.pt`
 
 ![coco_val2014_000000581886](https://user-images.githubusercontent.com/26833433/52953723-929f6800-3388-11e9-9a09-8d0bbb76e2af.jpg)
+
+## Reproduce Our Results
+
+To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 3 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a GCP VM V100 instance created by our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart). 
+
+```bash
+git pull  # download latest updates
+rm results.txt  # remove existing results
+python3 train.py --data data\coco_1img.data && mv results.txt results_1img.txt
+python3 train.py --data data\coco_10img.data && mv results.txt results_10img.txt
+python3 train.py --data data\coco_100img.data && mv results.txt results_100img.txt
+python3 -c "from utils import utils; utils.plot_results()"
+```
