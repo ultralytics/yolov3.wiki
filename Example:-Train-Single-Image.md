@@ -59,8 +59,8 @@ To reproduce the exact training results shown in this tutorial, simply run the f
 ```bash
 git pull  # download latest updates
 rm results.txt  # remove existing results
-python3 train.py --data data\coco_1img.data && mv results.txt results_1img.txt
-python3 train.py --data data\coco_10img.data && mv results.txt results_10img.txt
-python3 train.py --data data\coco_100img.data && mv results.txt results_100img.txt
+python3 train.py --data data/coco_1img.data && mv results.txt results_1img.txt
+python3 train.py --data data/coco_10img.data && mv results.txt results_10img.txt
+python3 train.py --data data/coco_100img.data && mv results.txt results_100img.txt
 python3 -c "from utils import utils; utils.plot_results()"
 ```
