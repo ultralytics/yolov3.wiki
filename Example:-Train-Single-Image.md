@@ -2,7 +2,7 @@ This guide explains how to train on a **single-image** dataset with YOLOv3.
 
 ## Before You Start
 
-1. Update software (Python >= 3.7, Pytorch >= 1.0, etc.)
+1. Update software (Python >= 3.7, Pytorch >= 1.1, etc.)
 2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
 3. Download COCO dataset: `bash yolov3/data/get_coco_dataset.sh`
 
