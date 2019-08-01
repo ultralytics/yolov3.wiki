@@ -44,9 +44,9 @@ An example label file with 4 persons (all class `0`):
 
 Run `from utils import utils; utils.plot_results()` to see your training losses and performance metrics vs epoch. If you don't see acceptable performance, try hyperparameter tuning and re-training. Multiple `results.txt` files are overlaid automatically to compare performance. 
 
-Here we see training results from `coco_1img.data`, `coco_10img.data` and `coco_100img.data`, 3 example files available in the `data/` folder, which train and test on the first 1, 10 and 100 images of the coco2014 trainval dataset.
+Here we see training results from `coco_16img.data`, `coco_64img.data`, 2 example files available in the `data/` folder, which train and test on the first 16 and 64 images of the coco2014 trainval dataset.
 
-![results](https://user-images.githubusercontent.com/26833433/56207787-ec9e7000-604f-11e9-94dd-e1fcc374270f.png)
+![download](https://user-images.githubusercontent.com/26833433/62325526-1fa82a80-b4ac-11e9-958e-2a263bf15ab0.png)
 
 Evaluate your trained model: copy an image to `data/samples` folder and run:  
 `python3 detect.py --weights weights/best.pt`
@@ -54,13 +54,12 @@ Evaluate your trained model: copy an image to `data/samples` folder and run:
 
 ## Reproduce Our Results
 
-To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 3 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a GCP VM V100 instance created by our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart). 
+To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 2 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a GCP VM V100 instance created by our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart). 
 
 ```bash
 git pull  # download latest updates
 rm results.txt  # remove existing results
-python3 train.py --nosave --data data/coco_1img.data && mv results.txt results_1img.txt
-python3 train.py --nosave --data data/coco_10img.data && mv results.txt results_10img.txt
-python3 train.py --nosave --data data/coco_100img.data && mv results.txt results_100img.txt
+python3 train.py --data data/coco_16img.data && mv results.txt results_16img.txt
+python3 train.py --data data/coco_64img.data && mv results.txt results_64img.txt
 python3 -c "from utils import utils; utils.plot_results()"
 ```
