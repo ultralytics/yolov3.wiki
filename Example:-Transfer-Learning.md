@@ -4,7 +4,7 @@ This guide explains how to train your data with YOLOv3 **using Transfer Learning
 
 1. Update software (Python >= 3.7, PyTorch >= 1.2, etc.)
 2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
-3. Download COCO dataset: `bash yolov3/data/get_coco_dataset.sh`
+3. Download COCO dataset: `bash yolov3/data/get_coco_dataset_gdrive.sh`
 
 ## Transfer Learning
 
@@ -13,5 +13,5 @@ This guide explains how to train your data with YOLOv3 **using Transfer Learning
 2. **Update `*.cfg`** file (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, you can reduce this to `[4 + 1 + n] * 3 = 15 + 3*n` outputs, where `n` is your class count. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
 <img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/53193125-84637d00-3610-11e9-8b21-e3da8ae2b721.png">
 
-3. **Train.** Run `python3 train.py --transfer` to transfer learn on your custom data. If you created a custom `*.cfg` file as well, specify it using `--cfg cfg/my_new_file.cfg`. You should observe in the Model Summary that only the 3 YOLO layers have their gradients activated now:
+3. **Train.** Run `python3 train.py --transfer` to transfer learn on your custom data. If you created a custom `*.cfg` file as well, specify it using `--cfg cfg/my_new_file.cfg`. You can observe in the Model Summary (using `model_info(model, report='full')` in train.py) that only the 3 YOLO layers have their gradients activated now (all other layers are frozen):
 <img width="801" alt="Screenshot 2019-04-03 at 11 26 24" src="https://user-images.githubusercontent.com/26833433/55468450-abe03900-5603-11e9-9c45-fd83183c38b8.png">
