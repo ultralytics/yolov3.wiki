@@ -8,7 +8,7 @@ This guide explains how to train your data with YOLOv3 **using Transfer Learning
 
 ## Transfer Learning
 
-1. **Download the official YOLOv3 weights** `yolov3.pt` (converted to PyTorch) from our [Google Drive folder](https://drive.google.com/drive/folders/1uxgUBemJVw9wZsdpboYbzUN4bcRhsuAI), and place them in `yolov3/weights/`
+1. **Download the official YOLOv3-SPP weights** `yolov3-spp.pt` (converted to PyTorch) from our [Google Drive folder](https://drive.google.com/drive/folders/1uxgUBemJVw9wZsdpboYbzUN4bcRhsuAI), and place them in `yolov3/weights/`
 
 2. **Update `*.cfg`** file (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, you can reduce this to `[4 + 1 + n] * 3 = 15 + 3*n` outputs, where `n` is your class count. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
 <img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/53193125-84637d00-3610-11e9-8b21-e3da8ae2b721.png">
