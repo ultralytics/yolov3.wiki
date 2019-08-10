@@ -57,8 +57,8 @@ Evaluate your trained model: copy an image to `data/samples` folder and run:
 To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 2 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a GCP VM V100 instance created by our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart). 
 
 ```bash
-git pull  # download latest updates
-rm results.txt  # remove existing results
+cd yolov3
+git pull  # sync latest updates
 python3 train.py --data data/coco_16img.data && mv results.txt results_16img.txt
 python3 train.py --data data/coco_64img.data && mv results.txt results_64img.txt
 python3 -c "from utils import utils; utils.plot_results()"
