@@ -4,7 +4,7 @@ This guide explains how to train your own **custom dataset** with YOLOv3.
 
 1. Update software (Python >= 3.7, PyTorch >= 1.2, etc.)
 2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
-3. Download COCO dataset: `bash yolov3/data/get_coco_dataset.sh`
+3. Download COCO dataset: `bash yolov3/data/get_coco_dataset_gdrive.sh`
 
 ## Train On Custom Data
 
