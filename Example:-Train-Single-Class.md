@@ -2,9 +2,9 @@ This guide explains how to train your own **single-class** custom dataset with Y
 
 ## Before You Start
 
-1. Update software (Python >= 3.7, PyTorch >= 1.1, etc.)
+1. Update software (Python >= 3.7, PyTorch >= 1.2, etc.)
 2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
-3. Download COCO dataset: `bash yolov3/data/get_coco_dataset.sh`
+3. Download COCO dataset: `bash yolov3/data/get_coco_dataset_gdrive.sh`
 
 ## Train On Custom Data
 
@@ -36,18 +36,30 @@ An example label file with 4 persons (all class `0`):
 **5. Update `*.cfg`** file (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, you can reduce this to `[4 + 1 + n] * 3 = 15 + 3*n` outputs, where `n` is your class count. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
 <img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/53193125-84637d00-3610-11e9-8b21-e3da8ae2b721.png">
 
-**6. (OPTIONAL) Tune hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc. Tune as appropriate for your particular dataset.
+**6. (OPTIONAL) Update hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc in `train.py` for your particular task.
 
-**7. Train.** Run `python3 train.py --data data/coco_10cls.data` to train using your custom data. If you created a custom `*.cfg` file as well, specify it using `--cfg cfg/my_new_file.cfg`.
+**7. Train.** Run `python3 train.py --data data/coco_1cls.data` to train using your custom data. If you created a custom `*.cfg` file as well, specify it using `--cfg cfg/my_new_file.cfg`.
 
 ## Visualize Results
 
 Run `from utils import utils; utils.plot_results()` to see your training losses and performance metrics vs epoch. If you don't see acceptable performance, try hyperparameter tuning and re-training. Multiple `results.txt` files are overlaid automatically to compare performance. 
 
-Here we see training results from `coco_1cls.data`, and the same also using a single-class `yolov3-1cls.cfg` file, both of with are available in the `data/` and `cfg/` folders.
+Here we see results from training on `coco_1cls.data` using the default `yolov3-spp.cfg` and also a single-class `yolov3-spp-1cls.cfg`, available in the `data/` and `cfg/` folders.
 
-![results](https://user-images.githubusercontent.com/26833433/55683173-216a4300-593d-11e9-8d61-232ecefadc3b.jpg)
+![image](https://user-images.githubusercontent.com/26833433/62869058-59ccc400-bd17-11e9-8f46-8d2eac785552.png)
 
-Evaluate your trained model: copy `COCO_val2014_000000001464.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/latest.pt`
+Evaluate your trained model: copy `COCO_val2014_000000001464.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/last.pt`
 ![coco_val2014_000000001464](https://user-images.githubusercontent.com/26833433/53104219-42aed580-352f-11e9-9be5-60f84ab05dc1.jpg)
 
+## Reproduce Our Results
+
+To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 2 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a GCP VM V100 instance created by our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart). 
+
+```bash
+git clone https://github.com/ultralytics/yolov3  # clone
+bash yolov3/data/get_coco_dataset_gdrive.sh  # copy COCO2014 dataset (20GB)
+cd yolov3
+python3 train.py --data data/coco_1cls.data --cfg cfg/yolov3-spp.cfg --batch-size 1 --accumulate 1 --nosave && mv results.txt results_1cls.txt  # SINGLE-CLASS TRAINING EXAMPLE
+python3 train.py --data data/coco_1cls.data --cfg cfg/yolov3-spp-1cls.cfg --batch-size 1 --accumulate 1 --nosave && mv results.txt results_1clscfg.txt
+python3 -c "from utils import utils; utils.plot_results()"  # plot as 'results.png'
+```
