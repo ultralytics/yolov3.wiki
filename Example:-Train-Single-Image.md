@@ -2,9 +2,9 @@ This guide explains how to train on a **single-image** dataset with YOLOv3.
 
 ## Before You Start
 
-1. Update software (Python >= 3.7, PyTorch >= 1.1, etc.)
+1. Update software (Python >= 3.7, PyTorch >= 1.2, etc.)
 2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
-3. Download COCO dataset: `bash yolov3/data/get_coco_dataset.sh`
+3. Download COCO dataset: `bash yolov3/data/get_coco_dataset_gdrive.sh`
 
 ## Train On Custom Data
 
@@ -44,23 +44,20 @@ An example label file with 4 persons (all class `0`):
 
 Run `from utils import utils; utils.plot_results()` to see your training losses and performance metrics vs epoch. If you don't see acceptable performance, try hyperparameter tuning and re-training. Multiple `results.txt` files are overlaid automatically to compare performance. 
 
-Here we see training results from `coco_1img.data`, `coco_10img.data` and `coco_100img.data`, 3 example files available in the `data/` folder, which train and test on the first 1, 10 and 100 images of the coco2014 trainval dataset.  
+![image](https://user-images.githubusercontent.com/26833433/62868918-00649500-bd17-11e9-8db4-2f834ff3e8ea.png)
 
-![results](https://user-images.githubusercontent.com/26833433/56207787-ec9e7000-604f-11e9-94dd-e1fcc374270f.png)
-
-Evaluate your trained model: Copy `COCO_val2014_000000581886.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/latest.pt`
+Evaluate your trained model: Copy `COCO_val2014_000000581886.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/last.pt`
 
 ![coco_val2014_000000581886](https://user-images.githubusercontent.com/26833433/52953723-929f6800-3388-11e9-9a09-8d0bbb76e2af.jpg)
 
 ## Reproduce Our Results
 
-To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 3 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a GCP VM V100 instance created by our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart). 
+To reproduce the exact training results shown in this tutorial, simply run the following code. This trains the above scenario to 273 epochs, saves the results.txt file, and plots as `results.png`. It all takes less than 30 minutes on a GCP VM V100 instance created by our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart). 
 
 ```bash
-git pull  # download latest updates
-rm results.txt  # remove existing results
-python3 train.py --data data/coco_1img.data && mv results.txt results_1img.txt
-python3 train.py --data data/coco_10img.data && mv results.txt results_10img.txt
-python3 train.py --data data/coco_100img.data && mv results.txt results_100img.txt
-python3 -c "from utils import utils; utils.plot_results()"
+git clone https://github.com/ultralytics/yolov3  # clone
+bash yolov3/data/get_coco_dataset_gdrive.sh  # copy COCO2014 dataset (20GB)
+cd yolov3
+!python3 train.py --data data/coco_1img.data --batch-size 1 --accumulate 1 && mv results.txt results_1img.txt  # SINGLE-IMAGE TRAINING EXAMPLE
+python3 -c "from utils import utils; utils.plot_results()"  # plot as 'results.png'
 ```
