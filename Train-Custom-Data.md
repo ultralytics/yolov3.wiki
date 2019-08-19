@@ -46,7 +46,7 @@ Run `from utils import utils; utils.plot_results()` to see your training losses 
 
 Here we see training results from `coco_16img.data`, `coco_64img.data`, 2 example files available in the `data/` folder, which train and test on the first 16 and 64 images of the coco2014 trainval dataset.
 
-![image](https://user-images.githubusercontent.com/26833433/62865295-5ed94580-bd0e-11e9-9803-e07571e2ea23.png)
+![image](https://user-images.githubusercontent.com/26833433/63258271-fe9d5300-c27b-11e9-9a15-95038daf4438.png)
 
 Evaluate your trained model: copy an image to `data/samples` folder and run:  
 `python3 detect.py --weights weights/best.pt`
