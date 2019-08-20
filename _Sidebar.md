@@ -7,9 +7,11 @@
 </a>
 
 <br>
+<br>
 
 <img src="https://user-images.githubusercontent.com/26833433/56132958-9e279d80-5f8b-11e9-8d23-c34dbb2a39e6.jpg" width="200">
 
+<br>
 <br>
 
 <a href="https://itunes.apple.com/app/id1452689527" target="_blank">
