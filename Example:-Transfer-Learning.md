@@ -17,5 +17,10 @@ This guide explains how to train your data with YOLOv3 **using Transfer Learning
 ```bash
 python3 train.py --data data/coco.data --cfg/yolov3-spp.cfg --weights weights/yolov3-spp.weights --transfer
 ```
-Run the above code to transfer learn on COCO, or specify your own data as `--data data/custom.data` (See https://github.com/ultralytics/yolov3/wiki/Train-Custom-Data). If you created a custom `*.cfg` file, specify it as `--cfg cfg/custom.cfg`. You can observe in the Model Summary (using `model_info(model, report='full')` in train.py) that only the 3 YOLO layers have their gradients activated now (all other layers are frozen):
+Run the above code to transfer learn on COCO, or specify your own data as `--data data/custom.data` (See https://github.com/ultralytics/yolov3/wiki/Train-Custom-Data). 
+
+If you created a custom `*.cfg` file, specify it as `--cfg cfg/custom.cfg`. 
+
+You can observe in the Model Summary (using `model_info(model, report='full')` in train.py) that only the 3 YOLO layers have their gradients activated now (all other layers are frozen for duration of training):
+
 <img width="800" alt="Screenshot 2019-09-12 at 12 25 22" src="https://user-images.githubusercontent.com/26833433/64776415-76e3f500-d558-11e9-8172-e7286521519f.png">
