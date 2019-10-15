@@ -34,7 +34,7 @@ An example label file with 4 persons (all class `0`):
 <img width="474" alt="Screenshot 2019-04-06 at 14 07 46" src="https://user-images.githubusercontent.com/26833433/55669253-6165f300-5875-11e9-934e-a85847bde38b.png">
 
 **5. Update `*.cfg`** file (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, you can reduce this to `[4 + 1 + n] * 3 = 15 + 3*n` outputs, where `n` is your class count. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
-<img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/53193125-84637d00-3610-11e9-8b21-e3da8ae2b721.png">
+<img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/66830924-e03f9500-ef56-11e9-9d09-97f9921cab39.png">
 
 **6. (OPTIONAL) Update hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc in `train.py` for your particular task.
 
@@ -60,7 +60,7 @@ To reproduce the exact training results shown in this tutorial, simply run the f
 git clone https://github.com/ultralytics/yolov3  # clone
 bash yolov3/data/get_coco_dataset_gdrive.sh  # copy COCO2014 dataset (20GB)
 cd yolov3
-python3 train.py --data data/coco_16img.data --batch-size 16 --accumulate 1 --nosave && mv results.txt results_16img.txt
-python3 train.py --data data/coco_64img.data --batch-size 16 --accumulate 1 --nosave && mv results.txt results_64img.txt
+python3 train.py --data data/coco_16img.data --batch-size 16 --accumulate 1 --nosave --name coco_16img  # CUSTOM TRAINING EXAMPLE
+python3 train.py --data data/coco_64img.data --batch-size 16 --accumulate 1 --nosave --name coco_64img
 python3 -c "from utils import utils; utils.plot_results()"  # plot as 'results.png'
 ```
