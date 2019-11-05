@@ -46,20 +46,20 @@ Run `from utils import utils; utils.plot_results()` to see your training losses 
 
 Here we see results from training on `coco_1cls.data` using the default `yolov3-spp.cfg` and also a single-class `yolov3-spp-1cls.cfg`, available in the `data/` and `cfg/` folders.
 
-![image](https://user-images.githubusercontent.com/26833433/62869058-59ccc400-bd17-11e9-8f46-8d2eac785552.png)
+![results (2)](https://user-images.githubusercontent.com/26833433/68169987-f1127380-ff22-11e9-9cfa-24bf878d8850.png)
 
 Evaluate your trained model: copy `COCO_val2014_000000001464.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/last.pt`
 ![coco_val2014_000000001464](https://user-images.githubusercontent.com/26833433/53104219-42aed580-352f-11e9-9be5-60f84ab05dc1.jpg)
 
 ## Reproduce Our Results
 
-To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 2 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a GCP VM V100 instance created by our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart). 
+To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 2 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 15 minutes on a GCP VM V100 instance created by our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart). 
 
 ```bash
-git clone https://github.com/ultralytics/yolov3  # clone
-bash yolov3/data/get_coco_dataset_gdrive.sh  # copy COCO2014 dataset (20GB)
-cd yolov3
-python3 train.py --data data/coco_1cls.data --cfg cfg/yolov3-spp.cfg --batch-size 1 --accumulate 1 --nosave && mv results.txt results_1cls.txt  # SINGLE-CLASS TRAINING EXAMPLE
-python3 train.py --data data/coco_1cls.data --cfg cfg/yolov3-spp-1cls.cfg --batch-size 1 --accumulate 1 --nosave && mv results.txt results_1clscfg.txt
+rm -rf yolov3  # Warning: remove existing
+git clone https://github.com/ultralytics/yolov3 && cd yolov3  # clone
+# bash yolov3/data/get_coco_dataset_gdrive.sh  # copy COCO2014 dataset (20GB)
+python3 train.py --data data/coco_1cls.data --cfg cfg/yolov3-spp.cfg --batch-size 5 --accumulate 1 --nosave --name 1cls
+python3 train.py --data data/coco_1cls.data --cfg cfg/yolov3-spp-1cls.cfg --batch-size 5 --accumulate 1 --nosave --name 1cls_1clscfg
 python3 -c "from utils import utils; utils.plot_results()"  # plot as 'results.png'
 ```
