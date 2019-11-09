@@ -2,7 +2,7 @@ This guide explains how to train your data with YOLOv3 **using Transfer Learning
 
 ## Before You Start
 
-1. Update software (Python >= 3.7, PyTorch >= 1.2, etc.)
+1. Update software (Python >= 3.7, PyTorch >= 1.3, etc.)
 2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
 3. Download COCO dataset: `bash yolov3/data/get_coco_dataset_gdrive.sh`
 
