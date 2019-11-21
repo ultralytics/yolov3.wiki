@@ -44,7 +44,7 @@ An example label file with 4 persons (all class `0`):
 
 Run `from utils import utils; utils.plot_results()` to see your training losses and performance metrics vs epoch. If you don't see acceptable performance, try hyperparameter tuning and re-training. Multiple `results.txt` files are overlaid automatically to compare performance. 
 
-![image](https://user-images.githubusercontent.com/26833433/62868918-00649500-bd17-11e9-8db4-2f834ff3e8ea.png)
+![results](https://user-images.githubusercontent.com/26833433/69303421-d05c4600-0bd1-11ea-843b-32ccb651f7b1.png)
 
 Evaluate your trained model: Copy `COCO_val2014_000000581886.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/last.pt`
 
