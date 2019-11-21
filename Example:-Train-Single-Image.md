@@ -58,6 +58,5 @@ To reproduce the exact training results shown in this tutorial, simply run the f
 git clone https://github.com/ultralytics/yolov3  # clone
 bash yolov3/data/get_coco_dataset_gdrive.sh  # copy COCO2014 dataset (20GB)
 cd yolov3
-!python3 train.py --data data/coco_1img.data --batch-size 1 --accumulate 1 && mv results.txt results_1img.txt  # SINGLE-IMAGE TRAINING EXAMPLE
-python3 -c "from utils import utils; utils.plot_results()"  # plot as 'results.png'
+!python3 train.py --data data/coco_1img.data --weights '' --batch-size 1 --accumulate 1 --nosave --name 1img  # SINGLE-IMAGE TRAINING EXAMPLE
 ```
