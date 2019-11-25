@@ -2,20 +2,20 @@ This guide explains how to train your data with YOLOv3 **using Transfer Learning
 
 ## Before You Start
 
-1. Update software (Python >= 3.7, PyTorch >= 1.3, etc.)
-2. Clone latest repo: `git clone https://github.com/ultralytics/yolov3`
-3. Download COCO dataset: `bash yolov3/data/get_coco_dataset_gdrive.sh`
+1. Update (Python >= 3.7, PyTorch >= 1.3, etc.) and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies.
+2. Clone repo: `git clone https://github.com/ultralytics/yolov3`
+3. Download [COCO](http://cocodataset.org/#home): `bash yolov3/data/get_coco_dataset_gdrive.sh`
 
 ## Transfer Learning
 
-1. **Download pretrained weights.**  See our [Google Drive folder](https://drive.google.com/drive/folders/1uxgUBemJVw9wZsdpboYbzUN4bcRhsuAI). Place them in `yolov3/weights/`
+**1. Download pretrained weights** from our [Google Drive folder](https://drive.google.com/open?id=1LezFG5g3BCW6iYaV89B2i64cqEUZD7e0) that you want to use to transfer learn, and place them in `yolov3/weights/`.
 
-2. **Update `*.cfg`** file (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, you can reduce this to `[4 + 1 + n] * 3 = 15 + 3*n` outputs, where `n` is your class count. This modification should be made to the output filter preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
-<img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/53193125-84637d00-3610-11e9-8b21-e3da8ae2b721.png">
+**2. Update `*.cfg` file** (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, reduce filters to `filters=[4 + 1 + n] * 3`, where `n` is your class count. This modification should be made to the layer preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
+<img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/66830924-e03f9500-ef56-11e9-9d09-97f9921cab39.png">
 
-3. **Train.**
+**3. Train.**
 ```bash
-python3 train.py --data data/coco.data --cfg/yolov3-spp.cfg --weights weights/yolov3-spp.weights --transfer
+python3 train.py --data data/coco_1cls.data --cfg cfg/yolov3-spp-1cls.cfg --weights weights/yolov3-spp.pt --transfer
 ```
 Run the above code to transfer learn on COCO, or specify your own data as `--data data/custom.data` (See https://github.com/ultralytics/yolov3/wiki/Train-Custom-Data). 
 
