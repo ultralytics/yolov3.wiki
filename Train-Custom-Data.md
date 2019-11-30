@@ -53,12 +53,20 @@ Evaluate your trained model: copy an image to `data/samples` folder and run:
 
 ## Reproduce Our Results
 
-To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 2 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a Deep Learning VM instance created by our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart) or using our [Google Colab Notebook](https://colab.research.google.com/drive/1G8T-VFxQkjDe4idzN8F-hbIBqkkkQnxw).
+To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 2 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a 2080Ti. 
 
 ```bash
 git clone https://github.com/ultralytics/yolov3  # clone
 bash yolov3/data/get_coco_dataset_gdrive.sh  # copy COCO2014 dataset (19GB)
 cd yolov3
-python3 train.py --data data/coco_16img.data --batch-size 16 --accumulate 1 --weights darknet53.conv.74 --nosave --name coco_16img
-python3 train.py --data data/coco_64img.data --batch-size 16 --accumulate 1 --weights darknet53.conv.74 --nosave --name coco_64img
+python3 train.py --data data/coco_16img.data --batch-size 16 --accumulate 1 --weights darknet53.conv.74 --nosave --name _coco_16img
+python3 train.py --data data/coco_64img.data --batch-size 16 --accumulate 1 --weights darknet53.conv.74 --nosave --name _coco_64img
 ```
+
+## Reproduce Our Environment
+
+To access an up-to-date working environment (with all dependencies including CUDA/CUDNN, python, PyTorch etc. preinstalled), consider one of our:
+
+- **GCP** Deep Learning VM with $300 free credit offer: See our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart) 
+- **Google Colab Notebook** with 12 hours of free GPU time: [Google Colab Notebook](https://colab.research.google.com/drive/1G8T-VFxQkjDe4idzN8F-hbIBqkkkQnxw)
+- **Docker Image** from https://hub.docker.com/r/ultralytics/yolov3. See [Docker Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/Docker-Quickstart) 
