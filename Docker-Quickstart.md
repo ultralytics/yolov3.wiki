@@ -1,0 +1,29 @@
+## 1. Install Docker and Nvidia-Docker
+- Docker: https://docs.docker.com/install/
+- Nvidia-Docker: https://github.com/NVIDIA/nvidia-docker
+
+## 2. Pull Image
+The Ultralytics YOLOv3 dockerhub is https://hub.docker.com/repository/docker/ultralytics/yolov3. The most recent image available is `ultralytics/yolov3:v0`, with tagname `v0`. To pull this image:
+```bash
+sudo docker pull ultralytics/yolov3:v0
+```
+
+## 3. Run Container
+Run an interactive instance of this image (called a "container"):
+```bash
+sudo nvidia-docker run --ipc=host ultralytics/yolov3:v0
+```
+
+## 4. Run Container with Local Directory Access
+To run a container with access to local files (like COCO training data in `/coco`) run:
+```bash
+sudo nvidia-docker run --ipc=host -v "$(pwd)"/coco:/usr/src/coco ultralytics/yolov3:v0
+```
+
+## 5. Run Commands
+Once the container is launched and you are inside it, you will have a terminal window in which you can run all regular bash commands, such as:
+- `ls .`
+- `ls ../coco`
+- `python3 train.py`
+- `python3 test.py`
+- `python3 detect.py`
