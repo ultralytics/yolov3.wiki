@@ -29,3 +29,5 @@ Once the container is launched and you are inside it, you will have a terminal w
 - `python3 train.py`
 - `python3 test.py`
 - `python3 detect.py`
+
+<img width="1015" alt="Screen Shot 2019-11-30 at 2 57 52 PM" src="https://user-images.githubusercontent.com/26833433/69907016-d5fc1d80-1381-11ea-89c7-569f371206cd.png">
