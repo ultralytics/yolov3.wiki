@@ -13,13 +13,13 @@ sudo docker pull ultralytics/yolov3:v0
 ## 3. Run Container
 Run an interactive instance of this image (called a "container"):
 ```bash
-sudo nvidia-docker run --ipc=host ultralytics/yolov3:v0
+sudo nvidia-docker run --ipc=host -it ultralytics/yolov3:v0
 ```
 
 ## 4. Run Container with Local Directory Access
 To run a container with access to local files (like COCO training data in `/coco`) run:
 ```bash
-sudo nvidia-docker run --ipc=host -v "$(pwd)"/coco:/usr/src/coco ultralytics/yolov3:v0
+sudo nvidia-docker run --ipc=host -it -v "$(pwd)"/coco:/usr/src/coco ultralytics/yolov3:v0
 ```
 
 ## 5. Run Commands
