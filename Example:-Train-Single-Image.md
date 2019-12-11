@@ -62,7 +62,7 @@ python3 train.py --data coco_1img.data --weights '' --batch 1 --accum 1 --nosave
 
 ## Reproduce Our Environment
 
-To access an up-to-date working environment (with all dependencies including CUDA/CUDNN, python, PyTorch etc. preinstalled), consider a:
+To access an up-to-date working environment (with all dependencies including CUDA/CUDNN, Python and PyTorch preinstalled), consider a:
 
 - **GCP** Deep Learning VM with $300 free credit offer: See our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart) 
 - **Google Colab Notebook** with 12 hours of free GPU time: [Google Colab Notebook](https://colab.research.google.com/drive/1G8T-VFxQkjDe4idzN8F-hbIBqkkkQnxw)
