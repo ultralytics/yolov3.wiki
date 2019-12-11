@@ -57,12 +57,12 @@ To reproduce the exact training results shown in this tutorial, simply run the f
 git clone https://github.com/ultralytics/yolov3  # clone
 bash yolov3/data/get_coco_dataset_gdrive.sh  # copy COCO2014 dataset (19GB)
 cd yolov3
-python3 train.py --data data/coco_1img.data --weights '' --batch-size 1 --accumulate 1 --nosave --name 1img  # SINGLE-IMAGE TRAINING EXAMPLE
+python3 train.py --data coco_1img.data --weights '' --batch 1 --accum 1 --nosave --name 1img
 ```
 
 ## Reproduce Our Environment
 
-To access an up-to-date working environment (with all dependencies including CUDA/CUDNN, python, PyTorch etc. preinstalled), consider one of our:
+To access an up-to-date working environment (with all dependencies including CUDA/CUDNN, python, PyTorch etc. preinstalled), consider a:
 
 - **GCP** Deep Learning VM with $300 free credit offer: See our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart) 
 - **Google Colab Notebook** with 12 hours of free GPU time: [Google Colab Notebook](https://colab.research.google.com/drive/1G8T-VFxQkjDe4idzN8F-hbIBqkkkQnxw)
