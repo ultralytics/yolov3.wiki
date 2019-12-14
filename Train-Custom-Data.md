@@ -4,11 +4,11 @@ This guide explains how to train your own **custom dataset** with YOLOv3.
 
 1. Update (Python >= 3.7, PyTorch >= 1.3, etc.) and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies.
 2. Clone repo: `git clone https://github.com/ultralytics/yolov3`
-3. Download [COCO](http://cocodataset.org/#home): `bash yolov3/data/get_coco_dataset_gdrive.sh`
+3. Download [COCO](http://cocodataset.org/#home): `bash yolov3/data/get_coco2017.sh`
 
 ## Train On Custom Data
 
-**1. Label your data in Darknet format.** After using a tool like [Labelbox](https://labelbox.com/) to label your images, you'll need to export your data to darknet format. Your data should follow the example created by `get_coco_dataset_gdrive.sh`, with images and labels in separate parallel folders, and one label file per image (if no objects in image, no label file is required). The label file specifications are:
+**1. Label your data in Darknet format.** After using a tool like [Labelbox](https://labelbox.com/) to label your images, you'll need to export your data to darknet format. Your data should follow the example created by `get_coco2017.sh`, with images and labels in separate parallel folders, and one label file per image (if no objects in image, no label file is required). The label file specifications are:
 - One row per object
 - Each row is `class x_center y_center width height` format.
 - Box coordinates must be in **normalized xywh** format (from 0 - 1). If your boxes are in pixels, divide `x_center` and `width` by image width, and `y_center` and `height` by image height.
@@ -16,8 +16,8 @@ This guide explains how to train your own **custom dataset** with YOLOv3.
 
 Each image's label file must be locatable by simply replacing `/images/*.jpg` with `/labels/*.txt` in its pathname. An example image and label pair would be:
 ```bash
-../coco/images/val2014/COCO_val2014_000000013992.jpg  # image
-../coco/labels/val2014/COCO_val2014_000000013992.txt  # label
+../coco/images/train2017/000000109622.jpg  # image
+../coco/labels/train2017/000000109622.txt  # label
 ```
 
 An example label file with 4 persons (all class `0`):  
