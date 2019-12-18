@@ -26,7 +26,7 @@ An example label file with 4 persons (all class `0`):
 **2. Create train and test `*.txt` files.** Here we create `data/coco_10img.txt`, which contains the first 10 images of the COCO2014 dataset. We will use this small dataset for both training and testing. Each row contains a path to an image, and remember one label must also exist in a corresponding `/labels` folder for each image containing objects.  
 <img width="619" alt="Screenshot 2019-04-06 at 14 02 12" src="https://user-images.githubusercontent.com/26833433/55669178-9cb3f200-5874-11e9-968f-31745accb029.png">
 
-**3. Create new `*.names file`** listing all of the names for the classes in our dataset. Here we use the existing `data/coco.names` file. Classes are **zero indexed**, so `person` is class `0`, `bicycle` is class `1`, etc.
+**3. Create new `*.names file`** listing all of the names for the classes in our dataset. Here we use the existing `data/coco.names` file. Classes are **zero indexed**, so `person` is class `0`, `bicycle` is class `1`, etc.  
 <img width="355" alt="Screenshot 2019-04-06 at 14 06 34" src="https://user-images.githubusercontent.com/26833433/55669238-3b405300-5875-11e9-9b93-7363c86def6a.png">
 
 **4. Update `data/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count, if not 80, and lastly update line 4 to point to our new `*.names` file, if you created one.  Save the modified file as `data/coco_10img.data`.
