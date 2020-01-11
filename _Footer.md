@@ -1,4 +1,4 @@
-Ultralytics LLC 2019  
+Ultralytics LLC 2020
 www.ultralytics.com  
 
 [Manufacturing Services Agreement](https://www.ultralytics.com/manufacturing-services-agreement)  
