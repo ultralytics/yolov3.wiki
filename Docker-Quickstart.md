@@ -5,7 +5,7 @@ To get started using this repo quickly using our latest Docker Image follow the 
 - Nvidia-Docker: https://github.com/NVIDIA/nvidia-docker
 
 ## 2. Pull Image
-The Ultralytics YOLOv3 dockerhub is https://hub.docker.com/repository/docker/ultralytics/yolov3. The most recent image available is `ultralytics/yolov3:v0`, with tagname `v0`. To pull this image:
+The Ultralytics YOLOv3 dockerhub is https://hub.docker.com/repository/docker/ultralytics/yolov3. The most recent image available is always `ultralytics/yolov3:v0`, with tag `v0`. To pull this image:
 ```bash
 sudo docker pull ultralytics/yolov3:v0
 ```
