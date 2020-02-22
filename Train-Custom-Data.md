@@ -2,7 +2,7 @@ This guide explains how to train your own **custom dataset** with YOLOv3.
 
 ## Before You Start
 
-1. Update (Python >= 3.7, PyTorch >= 1.3, etc.) and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies.
+1. Update (Python >= 3.7, PyTorch >= 1.4, etc.) and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies.
 2. Clone repo: `git clone https://github.com/ultralytics/yolov3`
 3. Download [COCO](http://cocodataset.org/#home): `bash yolov3/data/get_coco2017.sh`
 
@@ -59,8 +59,8 @@ To reproduce the exact training results shown in this tutorial, simply run the f
 git clone https://github.com/ultralytics/yolov3  # clone
 bash yolov3/data/get_coco_dataset_gdrive.sh  # copy COCO2014 dataset (19GB)
 cd yolov3
-python3 train.py --data coco_16img.data --batch 16 --accum 1 --weights darknet53.conv.74 --nosave --name _coco16img
-python3 train.py --data coco_64img.data --batch 16 --accum 1 --weights darknet53.conv.74 --nosave --name _coco64img
+python3 train.py --data coco_16img.data --batch 16 --accum 1 --weights darknet53.conv.74 --nosave --name coco16img
+python3 train.py --data coco_64img.data --batch 16 --accum 1 --weights darknet53.conv.74 --nosave --name coco64img
 ```
 
 ## Reproduce Our Environment
