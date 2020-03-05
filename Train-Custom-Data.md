@@ -53,7 +53,7 @@ Evaluate your trained model: copy an image to `data/samples` folder and run:
 
 ## Reproduce Our Results
 
-To reproduce the exact training results shown in this tutorial, simply run the following code. This trains each of the 2 scenarios plotted above to 273 epochs, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a 2080Ti. 
+To reproduce the exact training results shown in this tutorial, simply run the following code. This trains various tutorials, saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a 2080Ti. 
 
 ```bash
 git clone https://github.com/ultralytics/yolov3
