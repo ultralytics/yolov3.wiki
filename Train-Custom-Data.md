@@ -2,11 +2,11 @@ This guide explains how to train your own **custom dataset** with YOLOv3.
 
 ## Before You Start
 
-Clone this repo, download [COCO](http://cocodataset.org/#home) dataset, and update (Python >= 3.7, PyTorch >= 1.4, etc.) and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies.
+Clone this repo, download [COCO](http://cocodataset.org/#home) dataset, and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies, including **Python>=3.7** and **PyTorch>=1.4**.
 
 ```bash
 git clone https://github.com/ultralytics/yolov3
-bash yolov3/data/get_coco2017.sh
+bash yolov3/data/get_coco2017.sh  # 19GB
 cd yolov3
 pip install -U -r requirements.txt
 ```
@@ -24,35 +24,34 @@ Each image's label file must be locatable by simply replacing `/images/*.jpg` wi
 ../coco/images/train2017/000000109622.jpg  # image
 ../coco/labels/train2017/000000109622.txt  # label
 ```
+An example label file with 5 persons (all class `0`):  
+<img width="459" alt="Screen Shot 2020-04-01 at 11 44 26 AM" src="https://user-images.githubusercontent.com/26833433/78174482-307bb800-740e-11ea-8b09-840693671042.png">
 
-An example label file with 4 persons (all class `0`):  
-<img width="474" alt="screenshot 2019-02-20 at 17 05 23" src="https://user-images.githubusercontent.com/26833433/53105599-ba7dff80-3531-11e9-8860-10a48872b043.png">
-
-**2. Create train and test `*.txt` files.** Here we create `data/coco_10img.txt`, which contains the first 10 images of the COCO2014 dataset. We will use this small dataset for both training and testing. Each row contains a path to an image, and remember one label must also exist in a corresponding `/labels` folder for each image containing objects.  
-<img width="619" alt="Screenshot 2019-04-06 at 14 02 12" src="https://user-images.githubusercontent.com/26833433/55669178-9cb3f200-5874-11e9-968f-31745accb029.png">
+**2. Create train and test `*.txt` files.** Here we create `data/coco16.txt`, which contains the first 16 images of the COCO2017 dataset. We will use this small dataset for both training and testing. Each row contains a path to an image, and remember one label must also exist in a corresponding `/labels` folder for each image containing objects.  
+<img width="555" alt="Screen Shot 2020-04-01 at 11 47 28 AM" src="https://user-images.githubusercontent.com/26833433/78174735-95cfa900-740e-11ea-8e50-bfa7e934e768.png">
 
 **3. Create new `*.names` file** listing the class names in our dataset. Here we use the existing `data/coco.names` file. Classes are **zero indexed**, so `person` is class `0`, `bicycle` is class `1`, etc.  
 <img width="355" alt="Screenshot 2019-04-06 at 14 06 34" src="https://user-images.githubusercontent.com/26833433/55669238-3b405300-5875-11e9-9b93-7363c86def6a.png">
 
-**4. Update `data/coco.data`** lines 2 and 3 to point to our new text file for training and validation (in your own data you would likely want to use separate train and test sets). Also update line 1 to our new class count, if not 80, and lastly update line 4 to point to our new `*.names` file, if you created one.  Save the modified file as `data/coco_10img.data`.
-<img width="474" alt="Screenshot 2019-04-06 at 14 07 46" src="https://user-images.githubusercontent.com/26833433/55669253-6165f300-5875-11e9-934e-a85847bde38b.png">
+**4. Create new `*.data` file** with your class count (COCO has 80 classes), paths to train and validation datasets (we use the same images twice here, but in practice you'll want to validate your results on a separate set of images), and with the path to your `*.names` file. Save as `data/coco16.data`.
+<img width="567" alt="Screen Shot 2020-04-01 at 11 48 41 AM" src="https://user-images.githubusercontent.com/26833433/78174844-c6174780-740e-11ea-847d-4fa94d556825.png">
 
-**5. Update `*.cfg` file** (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, reduce filters to `filters=[4 + 1 + n] * 3`, where `n` is your class count. This modification should be made to the layer preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
+**5. Update `*.cfg` file** (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, reduce filters to `filters=[5 + n] * 3`, where `n` is your class count. This modification should be made to the convolution layer preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
 <img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/66830924-e03f9500-ef56-11e9-9d09-97f9921cab39.png">
 
-**6. (OPTIONAL) Update hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc in `train.py` for your particular task. We recommend you start with all-default settings first updating anything.
+**6. (OPTIONAL) Update hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc in `train.py` for your particular task. If in doubt about these settings, **we recommend you start with all-default settings** before changing anything.
 
-**7. Train.** Run `python3 train.py --data data/coco_10img.data` to train using your custom data. If you created a custom `*.cfg` file as well, specify it using `--cfg cfg/my_new_file.cfg`.
+**7. Train.** Run `python3 train.py --data data/coco16.data --nosave` to train using your custom data. If you created a custom `*.cfg` file, specify it using `--cfg cfg/my_new.cfg`.
 
 ## Visualize Results
 
 Run `from utils import utils; utils.plot_results()` to see your training losses and performance metrics vs epoch. If you don't see acceptable performance, try [hyperparameter tuning](https://github.com/ultralytics/yolov3/issues/392) and re-training. Multiple `results.txt` files are overlaid automatically to compare performance. 
 
-Here we see training results from `coco_16img.data`, `coco_64img.data`, 2 example datasets available in the `data/` folder, which train and test on the first 16 and 64 images of the COCO2014 dataset.
+Here we see training results from `data/coco64.data` starting from scratch, a darknet53 backbone, and our `yolov3-spp-ultralytics.pt` pretrained [weights](https://github.com/ultralytics/yolov3#pretrained-weights).
 
-![image](https://user-images.githubusercontent.com/26833433/63258271-fe9d5300-c27b-11e9-9a15-95038daf4438.png)
+![download](https://user-images.githubusercontent.com/26833433/78175826-599d4800-7410-11ea-87d4-f629071838f6.png)
 
-Evaluate your trained model: copy an image to `data/samples` folder and run:  
+Run inference with your trained model by copying an image to `data/samples` folder and running   
 `python3 detect.py --weights weights/last.pt`
 ![coco_val2014_000000001464](https://user-images.githubusercontent.com/26833433/53104219-42aed580-352f-11e9-9be5-60f84ab05dc1.jpg)
 
