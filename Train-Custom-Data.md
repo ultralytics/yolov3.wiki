@@ -36,12 +36,12 @@ An example label file with 5 persons (all class `0`):
 **4. Create new `*.data` file** with your class count (COCO has 80 classes), paths to train and validation datasets (we use the same images twice here, but in practice you'll want to validate your results on a separate set of images), and with the path to your `*.names` file. Save as `data/coco16.data`.
 <img width="567" alt="Screen Shot 2020-04-01 at 11 48 41 AM" src="https://user-images.githubusercontent.com/26833433/78174844-c6174780-740e-11ea-847d-4fa94d556825.png">
 
-**5. Update `*.cfg` file** (optional). Each YOLO layer has 255 outputs: 85 outputs per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. If you use fewer classes, reduce filters to `filters=[5 + n] * 3`, where `n` is your class count. This modification should be made to the convolution layer preceding each of the 3 YOLO layers. Also modify `classes=80` to `classes=n` in each YOLO layer, where `n` is your class count.  
-<img width="723" alt="screenshot 2019-02-21 at 19 40 01" src="https://user-images.githubusercontent.com/26833433/66830924-e03f9500-ef56-11e9-9d09-97f9921cab39.png">
+**5. Update `yolov3-spp.cfg`** (optional). By default each YOLO layer has 255 outputs: 85 values per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. Update the settings to `filters=[5 + n] * 3` and `classes=n`, where `n` is your class count. This modification should be made in **all 3 YOLO layers**.
+<img width="722" alt="Screen Shot 2020-04-02 at 12 37 31 PM" src="https://user-images.githubusercontent.com/26833433/78294286-faf2cf80-74de-11ea-9b4e-95afed628ca8.png">
 
 **6. (OPTIONAL) Update hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc in `train.py` for your particular task. If in doubt about these settings, **we recommend you start with all-default settings** before changing anything.
 
-**7. Train.** Run `python3 train.py --data data/coco16.data --nosave` to train using your custom data. If you created a custom `*.cfg` file, specify it using `--cfg cfg/my_new.cfg`.
+**7. Train.** Run `python3 train.py --cfg yolov3-spp.cfg --data data/coco16.data --nosave` to train using your custom *.data and *.cfg. By default pretrained `--weights yolov3-spp-ultralytics.pt` is used to initialize your model. You can instead train from scratch with `--weights ''`, or from any other weights or backbone of your choice, as long as it corresponds to your *.cfg.
 
 ## Visualize Results
 
