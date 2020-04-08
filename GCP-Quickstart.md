@@ -23,3 +23,14 @@ bash yolov3/data/get_coco_dataset_gdrive.sh
 - **Detect:**  `python3 detect.py`
 
 <img width="1015" alt="Screen Shot 2019-11-30 at 2 25 06 PM" src="https://user-images.githubusercontent.com/26833433/69906773-700d9700-137d-11ea-9a5f-b5c541b61930.png">
+
+## 4. Optional Extras
+
+Add 128GB of swap memory (to `--cache` large datasets).
+```bash
+sudo fallocate -l 128G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+free -h  # check memory
+```
