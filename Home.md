@@ -7,6 +7,6 @@
 
 ## Example Environments
 
-* [Google Colab Notebook](https://github.com/ultralytics/yolov3/blob/master/examples.ipynb)
+* [Google Colab Notebook](https://github.com/ultralytics/yolov3/blob/master/tutorial.ipynb)
 * [GCP Quickstart](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart)
 * [Docker Quickstart](https://github.com/ultralytics/yolov3/wiki/Docker-Quickstart)
