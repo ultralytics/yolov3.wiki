@@ -46,7 +46,7 @@ Here we see results from training on `coco_1cls.data` using the default `yolov3-
 
 ![results (2)](https://user-images.githubusercontent.com/26833433/68169987-f1127380-ff22-11e9-9cfa-24bf878d8850.png)
 
-Evaluate your trained model: copy `COCO_val2014_000000001464.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/last.pt`
+Evaluate your trained model: copy `COCO_val2014_000000001464.jpg` to `data/samples` folder and run `python3 detect.py --weights weights/last.pt --cfg <PATH_TO_CONFIG_FILE> --names <PATH_TO_NAMES_FILE>`
 ![coco_val2014_000000001464](https://user-images.githubusercontent.com/26833433/53104219-42aed580-352f-11e9-9be5-60f84ab05dc1.jpg)
 
 ## Reproduce Our Results
