@@ -26,7 +26,7 @@ sudo docker run --gpus all --ipc=host -it -v "$(pwd)"/coco:/usr/src/coco ultraly
 
 Run a container with **GPU access** using `--gpus all`:
 ```bash
-sudo docker run --gpus all --ipc=host --gpus all -it -v "$(pwd)"/coco:/usr/src/coco ultralytics/yolov3:latest
+sudo docker run --gpus all --ipc=host --gpus all -it -v ultralytics/yolov3:latest
 ```
 
 ## 4. Run Commands
