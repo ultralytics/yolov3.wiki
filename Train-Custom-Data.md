@@ -1,79 +1,137 @@
-This guide explains how to train your own **custom dataset** with YOLOv3.
+🚀  This guide explains how to train your own **custom dataset** with YOLOv3.
 
 ## Before You Start
 
-Clone this repo, download [COCO](http://cocodataset.org/#home) dataset, and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies, including **Python>=3.7** and **PyTorch>=1.4**.
+Clone this repo, download tutorial dataset, and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies, including **Python>=3.8** and **PyTorch>=1.7**.
 
 ```bash
-git clone https://github.com/ultralytics/yolov3
-bash yolov3/data/get_coco2017.sh  # 19GB
-cd yolov3
-pip install -U -r requirements.txt
+$ git clone https://github.com/ultralytics/yolov3  # clone repo
+$ cd yolov3
+$ pip install -r requirements.txt  # install dependencies
 ```
 
 ## Train On Custom Data
 
-**1. Label your data in Darknet format.** After using a tool like [Labelbox](https://labelbox.com/) to label your images, you'll need to export your data to darknet format. Your data should follow the example created by `get_coco2017.sh`, with images and labels in separate parallel folders, and one label file per image (if no objects in image, no label file is required). The label file specifications are:
+### 1. Create dataset.yaml
+
+[COCO128](https://www.kaggle.com/ultralytics/coco128) is a small tutorial dataset composed of the first 128 images in [COCO](http://cocodataset.org/#home) train2017. These same 128 images are used for both training and validation to verify our training pipeline is capable of overfitting. [data/coco128.yaml](https://github.com/ultralytics/yolov3/blob/master/data/coco128.yaml), shown below, is the dataset configuration file that defines 1) an optional download command/URL for auto-downloading, 2) a path to a directory of training images (or path to a *.txt file with a list of training images), 3) the same for our validation images, 4) the number of classes, 5) a list of class names:
+```yaml
+# download command/URL (optional)
+download: https://github.com/ultralytics/yolov5/releases/download/v1.0/coco128.zip
+
+# train and val data as 1) directory: path/images/, 2) file: path/images.txt, or 3) list: [path1/images/, path2/images/]
+train: ../coco128/images/train2017/
+val: ../coco128/images/train2017/
+
+# number of classes
+nc: 80
+
+# class names
+names: ['person', 'bicycle', 'car', 'motorcycle', 'airplane', 'bus', 'train', 'truck', 'boat', 'traffic light',
+        'fire hydrant', 'stop sign', 'parking meter', 'bench', 'bird', 'cat', 'dog', 'horse', 'sheep', 'cow',
+        'elephant', 'bear', 'zebra', 'giraffe', 'backpack', 'umbrella', 'handbag', 'tie', 'suitcase', 'frisbee',
+        'skis', 'snowboard', 'sports ball', 'kite', 'baseball bat', 'baseball glove', 'skateboard', 'surfboard',
+        'tennis racket', 'bottle', 'wine glass', 'cup', 'fork', 'knife', 'spoon', 'bowl', 'banana', 'apple',
+        'sandwich', 'orange', 'broccoli', 'carrot', 'hot dog', 'pizza', 'donut', 'cake', 'chair', 'couch',
+        'potted plant', 'bed', 'dining table', 'toilet', 'tv', 'laptop', 'mouse', 'remote', 'keyboard', 
+        'cell phone', 'microwave', 'oven', 'toaster', 'sink', 'refrigerator', 'book', 'clock', 'vase', 'scissors', 
+        'teddy bear', 'hair drier', 'toothbrush']
+```
+
+
+### 2. Create Labels
+
+After using a tool like [CVAT](https://github.com/opencv/cvat), [makesense.ai](https://www.makesense.ai/) or [Labelbox](https://labelbox.com/)  to label your images, export your labels to **YOLO format**, with one `*.txt` file per image (if no objects in image, no `*.txt` file is required). The `*.txt` file specifications are:
+
 - One row per object
 - Each row is `class x_center y_center width height` format.
 - Box coordinates must be in **normalized xywh** format (from 0 - 1). If your boxes are in pixels, divide `x_center` and `width` by image width, and `y_center` and `height` by image height.
 - Class numbers are zero-indexed (start from 0).
 
-Each image's label file must be locatable by simply replacing `/images/*.jpg` with `/labels/*.txt` in its pathname. An example image and label pair would be:
+<img width="800" alt="Image Labels" src="https://user-images.githubusercontent.com/26833433/91506361-c7965000-e886-11ea-8291-c72b98c25eec.jpg">
+
+The label file corresponding to the above image contains 2 persons (class `0`) and a tie (class `27`):
+
+<img width="475" src="https://user-images.githubusercontent.com/26833433/98809572-0bc4d580-241e-11eb-844e-eee756f878c2.png">
+
+
+### 3. Organize Directories
+
+Organize your train and val images and labels according to the example below. In this example we assume `/coco128` is **next to** the `/yolov3` directory. **YOLOv3 locates labels automatically for each image** by replacing the last instance of `/images/` in the images directory with `/labels/`. For example: 
 ```bash
-../coco/images/train2017/000000109622.jpg  # image
-../coco/labels/train2017/000000109622.txt  # label
-```
-An example label file with 5 persons (all class `0`):  
-<img width="459" alt="Screen Shot 2020-04-01 at 11 44 26 AM" src="https://user-images.githubusercontent.com/26833433/78174482-307bb800-740e-11ea-8b09-840693671042.png">
-
-**2. Create train and test `*.txt` files.** Here we create `data/coco16.txt`, which contains the first 16 images of the COCO2017 dataset. We will use this small dataset for both training and testing. Each row contains a path to an image, and remember one label must also exist in a corresponding `/labels` folder for each image containing objects.  
-<img width="555" alt="Screen Shot 2020-04-01 at 11 47 28 AM" src="https://user-images.githubusercontent.com/26833433/78174735-95cfa900-740e-11ea-8e50-bfa7e934e768.png">
-
-**3. Create new `*.names` file** listing the class names in our dataset. Here we use the existing `data/coco.names` file. Classes are **zero indexed**, so `person` is class `0`, `bicycle` is class `1`, etc.  
-<img width="355" alt="Screenshot 2019-04-06 at 14 06 34" src="https://user-images.githubusercontent.com/26833433/55669238-3b405300-5875-11e9-9b93-7363c86def6a.png">
-
-**4. Create new `*.data` file** with your class count (COCO has 80 classes), paths to train and validation datasets (we use the same images twice here, but in practice you'll want to validate your results on a separate set of images), and with the path to your `*.names` file. Save as `data/coco16.data`.
-<img width="567" alt="Screen Shot 2020-04-01 at 11 48 41 AM" src="https://user-images.githubusercontent.com/26833433/78174844-c6174780-740e-11ea-847d-4fa94d556825.png">
-
-**5. Update `yolov3-spp.cfg`** (optional). By default each YOLO layer has 255 outputs: 85 values per anchor [4 box coordinates + 1 object confidence + 80 class confidences], times 3 anchors. Update the settings to `filters=[5 + n] * 3` and `classes=n`, where `n` is your class count. This modification should be made in **all 3 YOLO layers**.
-<img width="722" alt="Screen Shot 2020-04-02 at 12 37 31 PM" src="https://user-images.githubusercontent.com/26833433/78294286-faf2cf80-74de-11ea-9b4e-95afed628ca8.png">
-
-**6. (OPTIONAL) Update hyperparameters** such as LR, LR scheduler, optimizer, augmentation settings, multi_scale settings, etc in `train.py` for your particular task. If in doubt about these settings, **we recommend you start with all-default settings** before changing anything.
-
-**7. Train.** Run `python3 train.py --cfg yolov3-spp.cfg --data data/coco16.data --nosave` to train using your custom *.data and *.cfg. By default pretrained `--weights yolov3-spp-ultralytics.pt` is used to initialize your model. You can instead train from scratch with `--weights ''`, or from any other weights or backbone of your choice, as long as it corresponds to your *.cfg.
-
-## Visualize Results
-
-Run `from utils import utils; utils.plot_results()` to see your training losses and performance metrics vs epoch. If you don't see acceptable performance, try [hyperparameter tuning](https://github.com/ultralytics/yolov3/issues/392) and re-training. Multiple `results.txt` files are overlaid automatically to compare performance. 
-
-Here we see training results from `data/coco64.data` starting from scratch, a darknet53 backbone, and our `yolov3-spp-ultralytics.pt` pretrained [weights](https://github.com/ultralytics/yolov3#pretrained-weights).
-
-![download](https://user-images.githubusercontent.com/26833433/78175826-599d4800-7410-11ea-87d4-f629071838f6.png)
-
-Run inference with your trained model by copying an image to `data/samples` folder and running   
-`python3 detect.py --weights weights/last.pt`
-![coco_val2014_000000001464](https://user-images.githubusercontent.com/26833433/53104219-42aed580-352f-11e9-9be5-60f84ab05dc1.jpg)
-
-## Reproduce Our Results
-
-To reproduce this tutorial, simply run the following code. This trains all the various [tutorials](https://github.com/ultralytics/yolov3/wiki), saves each results*.txt file separately, and plots them together as `results.png`. It all takes less than 30 minutes on a 2080Ti. 
-
-```bash
-git clone https://github.com/ultralytics/yolov3
-python3 -c "from yolov3.utils.google_utils import gdrive_download; gdrive_download('1h0Id-7GUyuAmyc9Pwo2c3IZ17uExPvOA','coco2017demos.zip')"  # datasets (20 Mb)
-cd yolov3
-python3 train.py --data coco64.data --batch 16 --epochs 300 --nosave --cache --weights '' --name from_scratch
-python3 train.py --data coco64.data --batch 16 --epochs 300 --nosave --cache --weights yolov3-spp-ultralytics.pt --name from_yolov3-spp-ultralytics
-python3 train.py --data coco64.data --batch 16 --epochs 300 --nosave --cache --weights darknet53.conv.74 --name from_darknet53.conv.74
-python3 train.py --data coco1.data --batch 1 --epochs 300 --nosave --cache --weights darknet53.conv.74 --name 1img
-python3 train.py --data coco1cls.data --batch 16 --epochs 300 --nosave --cache --weights darknet53.conv.74 --cfg yolov3-spp-1cls.cfg --name 1cls
+coco/images/train2017/000000109622.jpg  # image
+coco/labels/train2017/000000109622.txt  # label
 ```
 
-## Reproduce Our Environment
+<img width="700" src="https://user-images.githubusercontent.com/26833433/83666389-bab4d980-a581-11ea-898b-b25471d37b83.jpg">
 
-To access an up-to-date working environment (with all dependencies including CUDA/CUDNN, Python and PyTorch preinstalled), consider a:
+### 4. Select a Model
 
-- **GCP** Deep Learning VM with $300 free credit offer: See our [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart) 
-- **Google Colab Notebook** with 12 hours of free GPU time: [Google Colab Notebook](https://github.com/ultralytics/yolov3/blob/master/tutorial.ipynb)
-- **Docker Image** from https://hub.docker.com/r/ultralytics/yolov3. See [Docker Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/Docker-Quickstart) 
+Select a pretrained model to start training from. Here we select [YOLOv3](https://github.com/ultralytics/yolov3/blob/master/models/yolov3.yaml), the smallest and fastest model available. See our README [table](https://github.com/ultralytics/yolov3#pretrained-checkpoints) for a full comparison of all models.
+
+<img width="800" alt="YOLOv3 Models" src="https://user-images.githubusercontent.com/26833433/97808084-edfcb100-1c64-11eb-83eb-ffed43a0859f.png">
+
+### 5. Train
+
+Train a YOLOv3 model on COCO128 by specifying dataset, batch-size, image size and either pretrained `--weights yolov3.pt` (recommended), or randomly initialized `--weights '' --cfg yolov3.yaml` (not recommended). Pretrained weights are auto-downloaded from the [latest YOLOv3 release](https://github.com/ultralytics/yolov3/releases).
+
+```bash
+# Train YOLOv3 on COCO128 for 5 epochs
+$ python train.py --img 640 --batch 16 --epochs 5 --data coco128.yaml --weights yolov3.pt
+```
+
+All training results are saved to `runs/train/` with incrementing run directories, i.e. `runs/train/exp2`, `runs/train/exp3` etc. For more details see the Training section of our Google Colab Notebook. <a href="https://colab.research.google.com/github/ultralytics/yolov3/blob/master/tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
+
+
+## Visualize
+
+### Weights & Biases Logging (🚀 NEW)
+
+[Weights & Biases](https://www.wandb.com/) (W&B) is now integrated with YOLOv3 for real-time visualization and cloud logging of training runs. This allows for better run comparison and introspection, as well improved visibility and collaboration among team members. To enable W&B logging install `wandb`, and then train normally (you will be guided setup on first use).
+```bash
+$ pip install wandb
+```
+
+During training you will see live updates at [https://www.wandb.com/](https://www.wandb.com/), and you can create [Detailed Reports](https://wandb.ai/glenn-jocher/yolov5_tutorial/reports/YOLOv5-COCO128-Tutorial-Results--VmlldzozMDI5OTY) of your results using the W&B Reports tool.
+<img src="https://user-images.githubusercontent.com/26833433/98184457-bd3da580-1f0a-11eb-8461-95d908a71893.jpg" width="1000">
+
+### Local Logging
+
+All results are logged by default to `runs/train`, with a new experiment directory created for each new training as `runs/train/exp2`, `runs/train/exp3`, etc. View train and test jpgs to see mosaics, labels, predictions and augmentation effects. Note a **Mosaic Dataloader** is used for training (shown below), a new concept developed by Ultralytics and first featured in [YOLOv4](https://arxiv.org/abs/2004.10934).
+
+
+`train_batch0.jpg` shows train batch 0 mosaics and labels:  
+> <img src="https://user-images.githubusercontent.com/26833433/83667642-90fcb200-a583-11ea-8fa3-338bbf7da194.jpeg" width="750">
+
+`test_batch0_labels.jpg` shows test batch 0 labels:  
+> <img src="https://user-images.githubusercontent.com/26833433/83667626-8c37fe00-a583-11ea-997b-0923fe59b29b.jpeg" width="750">
+
+`test_batch0_pred.jpg` shows test batch 0 _predictions_:  
+> <img src="https://user-images.githubusercontent.com/26833433/83667635-90641b80-a583-11ea-8075-606316cebb9c.jpeg" width="750">
+
+
+Training losses and performance metrics are also logged to [Tensorboard](https://www.tensorflow.org/tensorboard) and a custom `results.txt` logfile which is plotted as `results.png` (below) after training completes. Here we show YOLOv3 trained on COCO128 to 300 epochs, starting from scratch (blue), and from pretrained `--weights yolov3.pt` (orange).
+
+```python
+from utils.utils import plot_results 
+plot_results(save_dir='runs/train/exp')  # plot results.txt as results.png
+```
+<img src="https://user-images.githubusercontent.com/26833433/97808309-8182b180-1c66-11eb-8461-bffe1a79511d.png" width="800">
+
+
+## Environments
+
+YOLOv3 may be run in any of the following up-to-date verified environments (with all dependencies including [CUDA](https://developer.nvidia.com/cuda)/[CUDNN](https://developer.nvidia.com/cudnn), [Python](https://www.python.org/) and [PyTorch](https://pytorch.org/) preinstalled):
+
+- **Google Colab Notebook** with free GPU: <a href="https://colab.research.google.com/github/ultralytics/yolov3/blob/master/tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
+- **Kaggle Notebook** with free GPU: [https://www.kaggle.com/ultralytics/yolov3](https://www.kaggle.com/ultralytics/yolov3)
+- **Google Cloud** Deep Learning VM. See [GCP Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart) 
+- **Docker Image** https://hub.docker.com/r/ultralytics/yolov3. See [Docker Quickstart Guide](https://github.com/ultralytics/yolov3/wiki/Docker-Quickstart) ![Docker Pulls](https://img.shields.io/docker/pulls/ultralytics/yolov3?logo=docker)
+
+
+## Status
+
+![CI CPU testing](https://github.com/ultralytics/yolov3/workflows/CI%20CPU%20testing/badge.svg)
+
+If this badge is green, all [YOLOv3 GitHub Actions](https://github.com/ultralytics/yolov3/actions) Continuous Integration (CI) tests are currently passing. CI tests verify correct operation of YOLOv3 training ([train.py](https://github.com/ultralytics/yolov3/blob/master/train.py)), testing ([test.py](https://github.com/ultralytics/yolov3/blob/master/test.py)), inference ([detect.py](https://github.com/ultralytics/yolov3/blob/master/detect.py)) and export ([export.py](https://github.com/ultralytics/yolov3/blob/master/models/export.py)) on MacOS, Windows, and Ubuntu every 24 hours and on every commit.
+
