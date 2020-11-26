@@ -69,7 +69,7 @@ coco/labels/train2017/000000109622.txt  # label
 
 Select a pretrained model to start training from. Here we select [YOLOv3](https://github.com/ultralytics/yolov3/blob/master/models/yolov3.yaml), the smallest and fastest model available. See our README [table](https://github.com/ultralytics/yolov3#pretrained-checkpoints) for a full comparison of all models.
 
-<img width="800" alt="YOLOv3 Models" src="https://user-images.githubusercontent.com/26833433/97808084-edfcb100-1c64-11eb-83eb-ffed43a0859f.png">
+<img width="800" alt="YOLOv3 Models" src="https://user-images.githubusercontent.com/26833433/100390612-4e4afc80-3031-11eb-9555-439cb07f455e.png">
 
 ### 5. Train
 
