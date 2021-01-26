@@ -21,7 +21,7 @@ $ pip install -r requirements.txt  # install dependencies
 
 <img width="1015" alt="Screen Shot 2019-11-30 at 2 25 06 PM" src="https://user-images.githubusercontent.com/26833433/69906773-700d9700-137d-11ea-9a5f-b5c541b61930.png">
 
-## 4. Optional Extras
+## Optional Extras
 
 Add 64GB of swap memory (to `--cache` large datasets).
 ```bash
