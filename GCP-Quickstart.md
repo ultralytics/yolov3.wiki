@@ -14,11 +14,13 @@ $ pip install -r requirements.txt  # install dependencies
 ```
 
 ## 3. Start
-- **Train:**  `$ python train.py`
-- **Test:**  `$ python test.py`
-- **Detect:**  `$ python detect.py`
+```bash
+$ python train.py  # train a model
+$ python test.py --weights yolov5s.pt  # test a model for Precision, Recall and mAP
+$ python detect.py --weights yolov5s.pt --source path/to/images  # run inference on images and videos
+```
 
-<img width="1015" alt="Screen Shot 2019-11-30 at 2 25 06 PM" src="https://user-images.githubusercontent.com/26833433/69906773-700d9700-137d-11ea-9a5f-b5c541b61930.png">
+<img width="1015" alt="GCP terminal" src="https://user-images.githubusercontent.com/26833433/105813160-47266900-5f64-11eb-9fa7-c43f45635de0.png">
 
 ## Optional Extras
 
