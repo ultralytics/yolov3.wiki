@@ -2,8 +2,7 @@ To get started using this repo quickly using a Google Cloud Platform (GCP) Deep 
 
 ## 1. Create VM
 Select a PyTorch >=1.7 image from the [GCP marketplace](https://console.cloud.google.com/marketplace/details/click-to-deploy-images/deeplearning), check 'install GPU driver automatically', and select a 300 GB SSD for sufficient I/O speed. **All dependencies are typically included** in the preinstalled [Anaconda distribution](https://docs.anaconda.com/anaconda/packages/pkg-docs/).
-
-<img width="912" alt="Screen Shot 2019-11-23 at 11 16 01 AM" src="https://user-images.githubusercontent.com/26833433/69485379-c198ad80-0de2-11ea-9a23-a581d4fa83a7.png">
+<img width="1000" alt="GCP Marketplace" src="https://user-images.githubusercontent.com/26833433/105811495-95863880-5f61-11eb-841d-c2f2a5aa0ffe.png">
 
 ## 2. Setup VM
 Clone this repo and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies, including **Python>=3.8** and **PyTorch>=1.7**.
