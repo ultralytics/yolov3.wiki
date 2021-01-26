@@ -1,20 +1,17 @@
 To get started using this repo quickly using a Google Cloud Platform (GCP) Deep Learning Virtual Machine (VM) follow the instructions below. New GCP users are eligible for a [$300 free credit offer](https://cloud.google.com/free/docs/gcp-free-tier#free-trial). Other quickstart options for this repo include our [Jupyter Notebook](https://colab.research.google.com/github/ultralytics/yolov3/blob/master/tutorial.ipynb) <a href="https://colab.research.google.com/github/ultralytics/yolov3/blob/master/tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a> and our Docker image at https://hub.docker.com/r/ultralytics/yolov3 ![Docker Pulls](https://img.shields.io/docker/pulls/ultralytics/yolov3?logo=docker).
 
 ## 1. Create VM
-Select a PyTorch >=1.6 image from the [GCP marketplace](https://console.cloud.google.com/marketplace/details/click-to-deploy-images/deeplearning), check 'install GPU driver automatically', and select a 300 GB SSD for sufficient I/O speed. **All dependencies are typically included** in the preinstalled [Anaconda distribution](https://docs.anaconda.com/anaconda/packages/pkg-docs/).
+Select a PyTorch >=1.7 image from the [GCP marketplace](https://console.cloud.google.com/marketplace/details/click-to-deploy-images/deeplearning), check 'install GPU driver automatically', and select a 300 GB SSD for sufficient I/O speed. **All dependencies are typically included** in the preinstalled [Anaconda distribution](https://docs.anaconda.com/anaconda/packages/pkg-docs/).
 
 <img width="912" alt="Screen Shot 2019-11-23 at 11 16 01 AM" src="https://user-images.githubusercontent.com/26833433/69485379-c198ad80-0de2-11ea-9a23-a581d4fa83a7.png">
 
 ## 2. Setup VM
-Clone repo:
-```bash
-$ git clone https://github.com/ultralytics/yolov3
-$ cd yolov3
-```
+Clone this repo and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies, including **Python>=3.8** and **PyTorch>=1.7**.
 
-Install dependencies:
 ```bash
-$ pip install -r requirements.txt
+$ git clone https://github.com/ultralytics/yolov3  # clone repo
+$ cd yolov3
+$ pip install -r requirements.txt  # install dependencies
 ```
 
 ## 3. Start
