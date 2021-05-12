@@ -1,5 +1,4 @@
-Welcome to the Ultralytics YOLOv3 🚀 wiki!
-
+Welcome to the Ultralytics YOLOv3 🚀 wiki! Here you'll find useful tutorials, environments, and the current repo status. Please visit https://docs.ultralytics.com also for full YOLOv3 documentation.
 
 ## Tutorials
 
