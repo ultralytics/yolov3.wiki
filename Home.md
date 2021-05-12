@@ -1,4 +1,4 @@
-Welcome to the YOLOv3 🚀 wiki!
+Welcome to the Ultralytics YOLOv3 🚀 wiki!
 
 
 ## Tutorials
