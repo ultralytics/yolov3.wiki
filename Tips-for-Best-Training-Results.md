@@ -1,4 +1,4 @@
-👋 Hello! 📚 This guide explains how to produce the best mAP and training results with YOLOv5 🚀. UPDATED 14 November 2021.
+👋 Hello! 📚 This guide explains how to produce the best mAP and training results with YOLOv3 and YOLOv5 🚀. UPDATED 14 November 2021.
 
 Most of the time good results can be obtained with no changes to the models or training settings, **provided your dataset is sufficiently large and well labelled**. If at first you don't get good results, there are steps you might be able to take to improve, but we always recommend users **first train with all default settings** before considering any changes. This helps establish a performance baseline and spot areas for improvement.
 
