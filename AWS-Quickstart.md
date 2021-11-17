@@ -1,4 +1,4 @@
-This quickstart guide helps new users run YOLOv3 🚀 on an Amazon Web Services (AWS) Deep Learning instance ⭐. AWS offers a [Free Tier](https://aws.amazon.com/free/) and a [credit program](https://aws.amazon.com/activate/) to get started quickly and affordably. Other quickstart options for YOLOv3 include our [Colab Notebook](https://colab.research.google.com/github/ultralytics/yolov3/blob/master/tutorial.ipynb) <a href="https://colab.research.google.com/github/ultralytics/yolov3/blob/master/tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a> <a href="https://www.kaggle.com/ultralytics/yolov3"><img src="https://kaggle.com/static/images/open-in-kaggle.svg" alt="Open In Kaggle"></a>, [GCP Deep Learning VM](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart) and our Docker image at https://hub.docker.com/r/ultralytics/yolov3 ![Docker Pulls](https://img.shields.io/docker/pulls/ultralytics/yolov3?logo=docker).
+This quickstart guide 📚 helps new users run YOLOv3 🚀 on an Amazon Web Services (AWS) Deep Learning instance ⭐. AWS offers a [Free Tier](https://aws.amazon.com/free/) and a [credit program](https://aws.amazon.com/activate/) to get started quickly and affordably. Other quickstart options for YOLOv3 include our [Colab Notebook](https://colab.research.google.com/github/ultralytics/yolov3/blob/master/tutorial.ipynb) <a href="https://colab.research.google.com/github/ultralytics/yolov3/blob/master/tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a> <a href="https://www.kaggle.com/ultralytics/yolov3"><img src="https://kaggle.com/static/images/open-in-kaggle.svg" alt="Open In Kaggle"></a>, [GCP Deep Learning VM](https://github.com/ultralytics/yolov3/wiki/GCP-Quickstart) and our Docker image at https://hub.docker.com/r/ultralytics/yolov3 ![Docker Pulls](https://img.shields.io/docker/pulls/ultralytics/yolov3?logo=docker).
 
 ## 1. Console Sign-in
 
@@ -52,19 +52,19 @@ Select the check box next to your running instance, and then click connect. You 
 
 
 ## 4. Run YOLOv3 🚀
-Once you have logged in to your instance, clone this repo and install [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) dependencies, including **Python>=3.8** and **PyTorch>=1.7**.
-
+Once you have logged in to your instance, clone this repo and install dependencies. You will want [**Python>=3.6.0**](https://www.python.org/) with all [requirements.txt](https://github.com/ultralytics/yolov3/blob/master/requirements.txt) installed including [**PyTorch>=1.7**](https://pytorch.org/get-started/locally/).
 ```bash
-$ git clone https://github.com/ultralytics/yolov3  # clone repo
+$ git clone https://github.com/ultralytics/yolov3
 $ cd yolov3
-$ pip install -r requirements.txt  # install dependencies
+$ pip install -r requirements.txt
 ```
 
-Then get started training, testing and detecting!
+Then start training, testing, detecting and exporting YOLOv3 models!
 ```bash
 $ python train.py  # train a model
-$ python test.py --weights yolov3.pt  # test a model for Precision, Recall and mAP
+$ python val.py --weights yolov3.pt  # validate a model for Precision, Recall and mAP
 $ python detect.py --weights yolov3.pt --source path/to/images  # run inference on images and videos
+$ python export.py --weights yolov3.pt --include onnx coreml tflite  # export models to other formats
 ```
 
 ## Optional Extras
@@ -77,3 +77,31 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 free -h  # check memory
 ```
+
+<br>
+
+<div align="center">
+    <a href="https://github.com/ultralytics">
+        <img src="https://github.com/ultralytics/yolov5/releases/download/v1.0/logo-social-github.png" width="3%"/>
+    </a>
+    <img width="3%" />
+    <a href="https://www.linkedin.com/company/ultralytics">
+        <img src="https://github.com/ultralytics/yolov5/releases/download/v1.0/logo-social-linkedin.png" width="3%"/>
+    </a>
+    <img width="3%" />
+    <a href="https://twitter.com/ultralytics">
+        <img src="https://github.com/ultralytics/yolov5/releases/download/v1.0/logo-social-twitter.png" width="3%"/>
+    </a>
+    <img width="3%" />
+    <a href="https://youtube.com/ultralytics">
+        <img src="https://github.com/ultralytics/yolov5/releases/download/v1.0/logo-social-youtube.png" width="3%"/>
+    </a>
+    <img width="3%" />
+    <a href="https://www.facebook.com/ultralytics">
+        <img src="https://github.com/ultralytics/yolov5/releases/download/v1.0/logo-social-facebook.png" width="3%"/>
+    </a>
+    <img width="3%" />
+    <a href="https://www.instagram.com/ultralytics/">
+        <img src="https://github.com/ultralytics/yolov5/releases/download/v1.0/logo-social-instagram.png" width="3%"/>
+    </a>
+</div>
