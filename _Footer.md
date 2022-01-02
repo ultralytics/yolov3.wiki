@@ -1,4 +1,4 @@
-Ultralytics 2022
+Ultralytics 2022  
 https://ultralytics.com
 
 [About Us](https://ultralytics.com/about-us)  
