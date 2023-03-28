@@ -3,7 +3,7 @@ Welcome to the Ultralytics YOLOv3 🚀 wiki! Here you'll find useful tutorials, 
 ## Tutorials
 
 * [Train Custom Data](https://docs.ultralytics.com/yolov5/train_custom_data) 🚀 RECOMMENDED
-* [Tips for Best Training Results](https://docs.ultralytics.com/yolov5/tips_for_best_training_results) ☘️RECOMMENDED
+* [Tips for Best Training Results](https://docs.ultralytics.com/yolov5/tips_for_best_training_results) ☘️ RECOMMENDED
 * [Multi-GPU Training](https://docs.ultralytics.com/yolov5/multi_gpu_training)
 * [PyTorch Hub](https://docs.ultralytics.com/yolov5/pytorch_hub) 🌟 NEW
 * [TFLite, ONNX, CoreML, TensorRT Export](https://docs.ultralytics.com/yolov5/export) 🚀
