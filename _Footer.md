@@ -1,5 +1,4 @@
-Ultralytics 2023
-https://ultralytics.com
+© 2023 Ultralytics Inc. https://ultralytics.com
 
 [Docs](https://docs.ultralytics.com/)  
 [HUB](https://hub.ultralytics.com/)  
