@@ -3,4 +3,4 @@ https://ultralytics.com
 
 [Docs](https://docs.ultralytics.com/)  
 [HUB](https://hub.ultralytics.com/)  
-[Community](https://discord.gg/2wNGbc6g9X)  
+[Community](https://ultralytics.com/discord/)  
