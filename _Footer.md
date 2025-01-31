@@ -1,4 +1,4 @@
-© 2024 Ultralytics Inc. All rights reserved.  
+© 2025 Ultralytics Inc. All rights reserved.  
 https://ultralytics.com
 
 [Docs](https://docs.ultralytics.com/)  
